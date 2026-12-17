@@ -1,0 +1,5 @@
+{
+  "min_similarity": 0.65,
+  "min_margin": 0.05,
+  "checkpoint_sha256": "258fa2b8062bc5a343452ab69cfa68cf5d66f54781c08c5acb4965afa3d8d8c5"
+}

@@ -1,0 +1,2 @@
+min_similarity;min_margin;accuracy;precision;recall;f1;balanced_accuracy;TP;FP;TN;FN;n_holdout
+0.65;0.05;0.69;0.5116279069767442;0.6875;0.5866666666666667;0.6893382352941176;22;21;47;10;100
