@@ -1,0 +1,9 @@
+method;common_firms;rho;shared_top3
+Linear;8;1;3
+Kernel logistic;8;0.95238095;3
+Forest;8;0.9047619;3
+Boosting;8;0.9047619;3
+Year only;8;0.97619048;3
+Exclude known self;8;1;3
+Recipe;7;0.78571429;3
+2023–24 extension;8;0.57142857;2

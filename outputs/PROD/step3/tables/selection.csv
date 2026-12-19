@@ -1,0 +1,54 @@
+entity;kind;country;country_source;mature;previous;recent;prior_list;small;broad_mature;broad_recent;track
+SIEMENS;Firm;DE;Observed mode;53;20;6;False;False;214;36;Scale
+ABB SCHWEIZ;Firm;CH;Observed mode;17;14;5;False;True;60;27;Below scale cutoff
+HITACHI;Firm;JP;Observed mode;46;22;18;False;False;118;48;Scale
+TOSHIBA;Firm;JP;Observed mode;45;25;25;False;False;134;53;Scale
+TOYOTA MOTOR;Firm;JP;Directory;4;2;15;False;True;57;142;Mature scope loss
+MITSUBISHI HEAVY INDUSTRIES;Firm;JP;Observed mode;10;1;7;False;True;34;22;Below scale cutoff
+SUMITOMO ELECTRIC INDUSTRIES;Firm;JP;Observed mode;33;24;23;False;False;98;43;Scale
+MITSUBISHI ELECTRIC;Firm;JP;Observed mode;23;16;5;False;False;79;43;Below scale cutoff
+KOBE STEEL;Firm;JP;Observed mode;51;50;7;False;False;58;8;Scale
+HONDA MOTOR;Firm;JP;Observed mode;5;4;15;False;True;44;50;Mature scope loss
+SAMSUNG ELECTRONICS;Firm;KR;Observed mode;1;0;0;False;True;15;4;Mature scope loss
+KOREA ELECTRIC POWER;Firm;KR;Directory;23;16;32;False;False;52;79;Below scale cutoff
+GENERAL ELECTRIC;Firm;US;Observed mode;32;22;6;False;False;145;30;Scale
+SAMSUNG SDI;Firm;KR;Observed mode;12;1;0;False;True;28;4;Low recent volume
+VESTAS WIND SYSTEMS AS;Firm;DK;Observed mode;14;6;12;False;True;34;31;Below scale cutoff
+LG ELECTRONICS;Firm;KR;Observed mode;3;2;2;False;True;38;27;Mature scope loss
+LG CHEM;Firm;KR;Observed mode;15;13;1;False;True;33;4;Low recent volume
+STATE GRID;State firm;CN;Directory;657;572;2538;True;False;988;4324;Benchmark
+BYD;Firm;CN;Observed mode;7;5;9;False;True;12;19;Below scale cutoff
+PANASONIC IP MANAGEMENT;Firm;JP;Observed mode;31;16;10;False;False;168;77;Scale
+株式会社IHI;Firm;CN;Missing;7;5;10;False;True;12;20;Below scale cutoff
+TESLA;Firm;US;Observed mode;5;5;0;False;True;12;0;Mature scope loss
+CHINA SOUTHERN POWER GRID;State firm;CN;Directory;62;52;464;False;False;108;883;Benchmark
+TESLA MOTORS;Firm;US;Observed mode;2;1;0;False;True;2;0;Low mature volume
+CHINA ELECT POWER RESEARCH INSTITUTE;Firm;CN;Observed mode;10;3;11;False;True;12;15;Below scale cutoff
+GS YUASA INTERNATIONAL;Firm;JP;Directory;1;1;2;False;True;62;87;Mature scope loss
+LG ENERGY SOLUTION;Firm;KR;Observed mode;0;0;12;False;True;3;39;Low mature volume
+EAST CHINA ELECTRIC POWER RESEARCH INSTITUTE;Firm;CN;Missing;7;5;7;False;True;10;16;Below scale cutoff
+CHINA ELECTRICAL EQUIPMENT GROUP;State firm;CN;Directory;30;29;55;False;False;50;101;Benchmark
+ESS TECH;Firm;US;Directory;12;8;19;True;True;16;21;Rising
+NORTH CHINA ELECTRICAL POWER RESEARCH INSTITUTE;Firm;CN;Missing;23;19;7;False;False;29;20;Below scale cutoff
+STANDARD ENERGY;Firm;KR;Observed mode;13;13;6;False;True;13;14;Below scale cutoff
+SHANGHAI ELECTRIC GROUP;Firm;CN;Missing;9;9;9;False;True;12;20;Below scale cutoff
+SUNGROW POWER SUPPLY;Firm;CN;Directory;7;7;64;True;True;21;147;Rising
+GREE ELECTRIC APPLIANCES INC OF ZHUHAI;Firm;CN;Directory;12;12;45;False;True;38;132;Below scale cutoff
+CATL;Firm;CN;Directory;2;2;46;True;True;12;106;Mature scope loss
+BEIJING SIFANG AUTOMATION;Firm;CN;Observed mode;8;8;8;False;True;9;13;Below scale cutoff
+GUANGDONG MIDEA REFRIGERATION EQUIPMENT;Firm;CN;Missing;0;0;7;False;True;4;56;Low mature volume
+SHUANGDENG GROUP;Firm;CN;Observed mode;7;7;9;False;True;9;9;Below scale cutoff
+GLOBAL ENERGY INTERCONNECTION RESEARCH INSTITUTE;Firm;CN;Observed mode;8;8;8;False;True;16;27;Below scale cutoff
+FLUENCE ENERGY;Firm;US;Observed mode;2;2;1;False;True;2;14;Low mature volume
+POWERCHINA;State firm;CN;Directory;4;4;105;False;True;4;129;Benchmark
+CHINA HUANENG GROUP;State firm;CN;Directory;5;5;319;True;True;12;465;Benchmark
+DOOSAN HEAVY IND AND CONSTRUCTION;Firm;KR;Observed mode;9;9;10;False;True;18;11;Below scale cutoff
+HUAWEI DIGITAL POWER;Firm;CN;Directory;1;1;26;True;True;2;107;Low mature volume
+CHINASALT JINTAN;Firm;CN;Missing;7;7;20;False;True;7;20;Below scale cutoff
+QINGDAO HAIER AIR CONDITIONER GENERAL;Firm;CN;Observed mode;0;0;54;False;True;3;81;Low mature volume
+BEIJING HONG HUI INTERNATIONAL ENERGY TECHNOLOGY DEVELOPMENT;Firm;CN;Directory;0;0;16;True;True;0;40;Low mature volume
+LG NEW ENERGY;Firm;CN;Missing;0;0;6;False;True;1;22;Low mature volume
+CHINA THREE GORGES;State firm;CN;Directory;0;0;105;False;True;0;152;Benchmark
+HUAWEI DIGITAL ENERGY TECHNOLOGY;Firm;CN;Missing;0;0;11;False;True;0;45;Low mature volume
+PRIME PLANET ENERGY AND SOLUTIONS;Firm;JP;Directory;0;0;4;False;True;0;50;Low mature volume
+ANHUI YOUSAI TECHNOLOGY;Firm;CN;Directory;0;0;16;True;True;0;16;Low mature volume

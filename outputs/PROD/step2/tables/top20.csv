@@ -1,0 +1,21 @@
+entity;kind;firm;state_owned;country;country_source;observed_mode;preferred_office;previous;recent;history;coverage_pct;credit_pct;added;growth_pct;first_year;last_year;status;main_segments
+STATE GRID;State firm;True;True;CN;Directory;CN;True;885;4324;5314;17.656907182816774;13.382025253775687;3439;388.5875706214689;2009;2023;Incumbent;Dispatch and control / Grid integration
+CHINA SOUTHERN POWER GRID;State firm;True;True;CN;Directory;CN;True;95;883;991;3.605700518600188;2.7327308739787077;788;829.4736842105264;2011;2023;Incumbent;Dispatch and control / Grid integration
+NORTH CHINA ELECTRIC POWER UNIVERSITY;University;False;False;CN;Directory;;;119;468;609;1.9110621095185594;1.4483783114632334;349;293.2773109243698;2007;2023;Incumbent;Dispatch and control / Grid integration
+CHINA HUANENG GROUP;State firm;True;True;CN;Directory;CN;True;12;465;477;1.8988117113806198;1.4390938351076998;453;3775.0;2016;2023;Incumbent;Thermal storage / Battery mentions
+TSINGHUA UNIVERSITY;University;False;False;CN;Directory;;;86;288;391;1.1760382212421903;0.8913097301312206;202;234.88372093023256;2007;2023;Incumbent;Dispatch and control / Battery mentions
+XIAN JIAOTONG UNIVERSITY;University;False;False;CN;Directory;CN;True;38;274;323;1.1188696965984728;0.8479821738053974;236;621.0526315789474;2003;2023;Incumbent;Thermal storage / Dispatch and control
+SOUTHEAST UNIVERSITY;University;False;False;CN;Directory;CN;True;81;181;273;0.7391073543223489;0.5601634067838573;100;123.45679012345678;2008;2023;Incumbent;Dispatch and control / Grid integration
+ZHEJIANG UNIVERSITY;University;False;False;CN;Directory;CN;True;37;170;214;0.6941892278165707;0.5261203268135677;133;359.4594594594595;2010;2023;Incumbent;Grid integration / Power conversion
+CHINA THREE GORGES;State firm;True;True;CN;Directory;CN;True;0;152;152;0.6206868389889338;0.47041346868036643;152;;2020;2023;Entrant;Compressed air / Grid integration
+SUNGROW POWER SUPPLY;Firm;True;False;CN;Directory;CN;True;21;147;168;0.6002695087590346;0.45493934142114384;126;600.0;2014;2023;Incumbent;Battery mentions / Power conversion
+TOYOTA MOTOR;Firm;True;False;JP;Directory;JP;True;31;142;255;0.5798521785291355;0.43946521416192125;111;358.06451612903226;1995;2023;Incumbent;Battery mentions / Dispatch and control
+TIANJIN UNIVERSITY;University;False;False;CN;Directory;CN;True;34;140;180;0.5716852464371759;0.43327556325823224;106;311.7647058823529;2010;2023;Incumbent;Dispatch and control / Battery mentions
+GREE ELECTRIC APPLIANCES INC OF ZHUHAI;Firm;True;False;CN;Directory;CN;True;37;132;170;0.5390175180693373;0.4085169596434761;95;256.7567567567568;2013;2023;Incumbent;Battery mentions / Power conversion
+HUAZHONG UNIVERSITY OF SCIENCE AND TECHNOLOGY;University;False;False;CN;Directory;;;31;132;168;0.5390175180693373;0.4085169596434761;101;325.80645161290323;2010;2023;Incumbent;Grid integration / Dispatch and control
+POWERCHINA;State firm;True;True;CN;Directory;;;4;129;133;0.5267671199313978;0.3992324832879426;125;3125.0;2016;2023;Incumbent;Pumped hydro / Power conversion
+SHANDONG UNIVERSITY;University;False;False;CN;Directory;;;35;116;155;0.47368206133366003;0.35899975241396387;81;231.42857142857142;2012;2023;Incumbent;Grid integration / Dispatch and control
+HUAWEI DIGITAL POWER;Firm;True;False;CN;Directory;CN;True;2;107;109;0.43693086691984157;0.3311463233473632;105;5250.0;2017;2023;Incumbent;Power conversion / Battery mentions
+CATL;Firm;True;False;CN;Directory;CN;True;12;106;118;0.43284740087386175;0.3280514978955187;94;783.3333333333334;2014;2023;Incumbent;Battery mentions / Power conversion
+CHINA ELECTRICAL EQUIPMENT GROUP;State firm;True;True;CN;Directory;CN;True;49;101;151;0.4124300706439626;0.3125773706362961;52;106.12244897959184;2013;2023;Incumbent;Power conversion / Grid integration
+HOHAI UNIVERSITY;University;False;False;CN;Directory;CN;True;38;100;147;0.4083466045979828;0.3094825451844516;62;163.1578947368421;2011;2023;Incumbent;Dispatch and control / Pumped hydro

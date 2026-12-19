@@ -1,0 +1,51 @@
+\label{sec:step5}
+
+Plot $(F_i,P_i)$. A coordinate is high only if strictly greater than its available-panel median. The eight horizontal observations and nine vertical observations therefore have different reference sets.
+
+Which firms combine demonstrated utility-scale storage capabilities with promising recent inventions?
+
+The kickoff slide \emph{Deck Step 5} sets present strength on the vertical axis and future potential on the horizontal axis. Tutorial 50 §8 uses panel medians. Following the lecture \emph{Predicting future value}, use the mean predicted impact per family to represent average portfolio quality. Bubble area shows how many recent inventions support that estimate.
+
+
+\subsection{Position against the selected peers}\label{position-against-the-selected-peers}
+
+Use all nine available Step 3 scores for the present median and the eight observed Step 4 scores for the future median. Strictly above the median counts as high. A tie falls on the lower side, following the tutorial. The baseline uses 2010--18 priority years for present strength and 2021--22 publications for future potential. Panasonic IP Management retains its observed historical score and its missing recent coordinate.
+
+
+\subsection{How sensitive are the positions?}\label{how-sensitive-are-the-positions}
+
+Recompute the horizontal median for each Step 4 alternative because the recipe and model use different scales. Keep the historical axis fixed. The bootstrap column estimates how often a firm's observed recent families put it above the fixed baseline cutoff when resampled. It conditions on the fitted model and carries only horizontal uncertainty.
+
+
+\subsection{What the positions imply for Enel}\label{what-the-positions-imply-for-enel}
+
+\textbf{General Electric is the sole Leader.} Its recent score rests on three families. Its 90\% family-bootstrap interval crosses the future median, so its placement offers a starting point for investigating integration capabilities.
+
+\textbf{Sungrow is the strongest Visionary on recent evidence.} Its 29 recent families support a 28.9\% mean forecast, with a 27.0--31.0\% bootstrap range. Siemens reaches the same quadrant with two families. Hitachi sits just above the horizontal-axis cutoff, while Toshiba sits just below it.
+
+\textbf{The Challengers offer different technical options.} Step 3 identified flow-battery specialization at ESS Tech and Sumitomo Electric and compressed-air storage at Kobe Steel. For Step 6, Enel can weigh those established capabilities against Sungrow's recent activity and check operational performance and rights in its intended markets. Step 4's observed firm-level rank correlation of 0.10 across the eight firms limits the precision of strategic conclusions drawn from the horizontal axis.
+
+
+\subsection{Numerical evidence}
+
+
+\begin{table}[H]\centering\small\caption{Quadrant positions and conditional bootstrap support}
+\resizebox{\linewidth}{!}{\begin{tabular}{lllllll}
+\toprule
+entity & quadrant & mature families & families & present score & future score & share draws above future median \\ \midrule
+ESS TECH & Challenger & 12 & 5 & 87.219 & 0.15385 & 0 \\
+KOBE STEEL & Challenger & 51 & 2 & 80.544 & 0.16511 & 0.2685 \\
+GENERAL ELECTRIC & Leader & 32 & 3 & 79.068 & 0.22712 & 0.695 \\
+SUMITOMO ELECTRIC INDUSTRIES & Challenger & 33 & 11 & 77.619 & 0.11569 & 0 \\
+PANASONIC IP MANAGEMENT & Unplaced & 31 & 0 & 74.167 & -- & -- \\
+HITACHI & Visionary & 46 & 7 & 68.242 & 0.18195 & 0.5575 \\
+TOSHIBA & Niche player & 45 & 17 & 67.328 & 0.1692 & 0.383 \\
+SIEMENS & Visionary & 53 & 2 & 66.528 & 0.23254 & 0.738 \\
+SUNGROW POWER SUPPLY & Visionary & 7 & 29 & 65.425 & 0.28933 & 1 \\
+\bottomrule\end{tabular}}
+\par\smallskip{\scriptsize\path{step5/quadrant_positions.csv}}\end{table}
+
+
+
+\begin{figure}[H]\centering\includegraphics[width=0.93\linewidth,height=.53\textheight,keepaspectratio]{appendix/figures/step5_magic_quadrant.png}\caption{Independent axes of portfolio assessment}\end{figure}
+

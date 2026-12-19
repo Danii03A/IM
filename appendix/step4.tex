@@ -1,0 +1,122 @@
+\label{sec:step4}
+
+Let $y_f=1$ for three-year citation counts strictly above the cohort 80th percentile. Cells with fewer than 30 families or tied offices use the year threshold. For predicted probability $p_f$, \[F_i=\frac{1}{n_i}\sum_{f\in i}p_f,\quad B=\frac{1}{N}\sum_f(p_f-y_f)^2,\quad AP=\sum_k(R_k-R_{k-1})P_k.\] Precision $P_k$ and recall $R_k$ are evaluated at successive score thresholds.
+
+The feature vector records applicant count, research participation, early destination count and PCT, CPC breadth, fraction of unseen main-group pairs, shares of hot and young groups, nearest-title distance, distinct prior art, its recent share and observed search evidence. A hot group outgrows the sector between adjacent three-year windows with at least five earlier observations. A young group has less than five years of observed history. Title distance is one minus maximum TF--IDF cosine similarity to eligible earlier titles. Training uses median imputation with missingness indicators. The kernel comparison approximates an RBF kernel before fitting logistic regression. A low Brier loss rewards calibration as well as discrimination.
+
+\textbf{Enel \textbar{} Step 5 horizontal axis.} Following Tutorial 50, forecast exceptional three-year family citation impact and compare the predictions with a transparent deployment-oriented recipe. Choose the mean family probability as the company coordinate before evaluating outcomes. This gives each invention equal weight and permits a small specialist to score highly. Volume, mature grants and the Step 3 score enter only descriptive comparisons.
+
+\textbf{Decision date.} A search-report feature using twelve months of evidence can first be used at the first publication anniversary. All scores refer to that anniversary. The evaluation outcome runs from first publication to year three, so the forecast concerns the cumulative outcome with two years still ahead. Incoming citations never enter the features.
+
+
+Use the first \textbf{observed} filing office. Same-year multi-office ties use year-only thresholds because the export lacks exact filing dates. Count offices, PCT and applicants from applications already public on the first publication date. Enel's acquisition of EnerNOC \citep{source43} supports its inclusion in a present-group context count. The count covers identifiable Enel, Endesa and EnerNOC keys and excludes the unrelated Turkish Enel Enerji name.
+
+\subsection{Historical memory}\label{historical-memory}
+
+For classification and text, only documents public by first publication supply attributes. Annual memory uses completed publication years across the entire Step 0 sector, starting with its earliest records. A new combination means absent from all earlier years. Multiple families can introduce it within one year. CPC labels and Step 0 membership reflect extraction-time knowledge. Text novelty uses the representative English title only when its application was already public. The five-year IDF and vocabulary are fitted anew each year.
+
+
+\subsection{Search evidence and outcomes}\label{search-evidence-and-outcomes}
+
+Admit backward APP, SEA and ISR links dated from publication through the first anniversary. Require the cited document to have been published by the citing date. A zero measures observed links. Missing search-report coverage can produce the same zero. Applicant/examiner practice differs across offices. The export lacks inventor roles, NPL and universal X/Y categories. Originality would require historical CPC for cited families outside Step 0, so that measure would disproportionately describe in-sector references.
+
+
+\subsection{Chronological design and model comparison}\label{chronological-design-and-model-comparison}
+
+Use 1990s publications for memory. Train on 2000--2013 families. All training outcomes close by end-2016. Evaluate on 2017--18, then open a final 2021--22 holdout. The latter is the latest pair of complete publication years with three years visible by end-2025. Reserve 2023--24 for exploratory scoring. Each has a full year for signals. Skip 2025--26 while that window is incomplete.
+
+Define exceptional impact within the evaluated sample using a strict upper quintile of distinct three-year citing families in priority-year $\times$ first-office cells with $\ge$30 observations. Ties and sparse cells use the year benchmark. Calculate cutoffs separately inside each chronological sample, including each rolling freeze. Discrete counts and ties can yield fewer than 20\% positives. The preselected primary model is regularized logistic regression for interpretability and stability. Fit fixed alternatives without inspecting holdout labels.
+
+
+\subsection{Firm-level evidence for the independent axis}\label{firm-level-evidence-for-the-independent-axis}
+
+Average the predicted probabilities for the nine Step 3 entities. Retain the expected number of hits, the share above the model's training-score 90th percentile, top-three mean and maximum as diagnostics. Joint applicants receive full participation credit. A company with zero eligible families receives an empty coordinate. Uncertainty resamples the observed families within each firm; the fitted model and ownership keys are fixed.
+
+
+\subsection{Enel recipe and sensitivity}\label{enel-recipe-and-sensitivity}
+
+Use mean family attributes in the scoring cohort. Give 30\% to early destinations for international deployment, 25\% to hot groups for relevance to accelerating engineering activity, 25\% to new combinations for systems integration, and 20\% to text distance for differentiated designs. These weights are strategic judgments. Normalize each dimension to its available panel mean. Require evidence for each active dimension. Test concentrated and uniform random weight allocations, along with dropping each dimension. Scores depend on the comparison set, especially where a sparse signal has a low mean.
+
+
+\subsection{Purged year-end freezes}\label{purged-year-end-freezes}
+
+Refit the same linear model at three earlier year-ends. Score the last two publication cohorts with a full twelve-month signal window. End training early enough for its three-year labels to have closed \textbf{before the first scoring publication year}. Compute impact thresholds after splitting. Compare firm means with subsequent two-cohort hit share, contemporary families' mature five-year impact, and subsequent two-cohort activity. Use firms with at least five scoring families. Count future inactivity as zero for the activity outcome; a future impact share needs at least one family. Report matched samples for each baseline and shuffled-score reference intervals.
+
+
+\subsection{Observability audit}\label{observability-audit}
+
+Inspect reporting by first-office proxy. The lag below is the time to the first observed search \textbf{reference} in the eligible twelve months. A search can exist even when the extract contains no eligible patent reference. Compare missingness and cohorts alongside portfolio scores.
+
+
+\subsection{Reading the horizontal axis}\label{reading-the-horizontal-axis}
+
+\textbf{Family evidence.} Across 4,676 focused publications in 2021--22, the linear model's average precision is 0.305, compared with 0.169 for chance and 0.249 for CPC breadth, the best single ingredient. The paired 95\% bootstrap interval for its AP advantage over breadth is 0.028--0.076. It also beats the kernel and tree models on both chronological checks. Its final Brier loss of 0.155 exceeds the constant base-rate loss of about 0.141. Treat numerical probabilities as approximate. Search evidence, breadth and prior art increase the fitted score. Greater text distance and novel combinations have negative conditional coefficients. Rare inventions can attract attention over a longer horizon than three years.
+
+\textbf{Firm evidence.} Sungrow leads with 28.9\% across 29 families. Its realized hit share is 17.2\%. Siemens ranks second with two families and GE third with three. Realized hit shares rank only weakly with forecasts (Spearman 0.10 for eight panel firms and 0.24 for 28 firms with at least ten families). Portfolio bootstrap intervals condition on the trained model and available families. A narrow interval can still miss a systematic calibration error. Panasonic IP Management has no primary families and two exploratory families. Preserve the missing primary coordinate in Step 5.
+
+\textbf{Stability.} All four model families agree on the primary top three. In the 2023--24 extension, only two stay there and the rank correlation falls to 0.57. Search-reference coverage drops from 90\% in the primary cohort to 50\% in the extension. The recipe ranks GE first, helped by recombination. Omitting that ingredient moves GE to fourth. Siemens lacks enough text evidence for the full recipe. Interpret comparisons on the reported common set. The historical freezes compare subsequent corporate activity and quality with patent-count and past-hit baselines. Their variable correlations limit the case for forecasting corporate growth from invention quality.
+
+\textbf{Enel and Step 5.} The identifiable Enel perimeter contributes eight distinct Step 0 families and zero focused families. This limits inferences about Enel's own capabilities. The Step 3 and Step 4 scores have Spearman correlation -0.71 across eight firms. For the quadrant, retain the present score on the vertical axis and the mean linear probability on the horizontal axis. Read that second axis as an estimate of technological attention. Deployment performance, returns and commercial readiness need separate evidence. Historical CPC revisions, English-title selection, current applicant mappings and office-specific citation practices limit a literal reconstruction of what a contemporary analyst could have observed.
+
+
+\subsection{Numerical evidence}
+
+
+\begin{table}[H]\centering\small\caption{Chronological validation and paired AP difference intervals}
+\resizebox{\linewidth}{!}{\begin{tabular}{lllllll}
+\toprule
+sample & method & families & AP & Brier & linear minus low & linear minus high \\ \midrule
+Test & Linear & 1791 & 0.27561 & 0.1442 & 0 & 0 \\
+Test & Kernel logistic & 1791 & 0.22871 & 0.14005 & 0.025312 & 0.072692 \\
+Test & Forest & 1791 & 0.21501 & 0.14193 & 0.030369 & 0.09167 \\
+Test & Boosting & 1791 & 0.21106 & 0.15558 & 0.030503 & 0.094809 \\
+Test & breadth & 1791 & 0.18619 & 0.1426 & 0.058824 & 0.12062 \\
+Test & Chance & 1791 & 0.16974 & 0.14093 & 0.078841 & 0.13941 \\
+Final & Linear & 4676 & 0.30472 & 0.15535 & 0 & 0 \\
+Final & Kernel logistic & 4676 & 0.25327 & 0.14304 & 0.030361 & 0.065639 \\
+Final & Forest & 4676 & 0.25986 & 0.14143 & 0.021846 & 0.063474 \\
+Final & Boosting & 4676 & 0.23291 & 0.16086 & 0.046363 & 0.093573 \\
+Final & breadth & 4676 & 0.24902 & 0.13935 & 0.028355 & 0.076113 \\
+Final & Chance & 4676 & 0.16916 & 0.14055 & 0.11195 & 0.15894 \\
+\bottomrule\end{tabular}}
+\par\smallskip{\scriptsize\path{step4/validation.csv}}\end{table}
+
+
+
+\begin{table}[H]\centering\small\caption{Agreement across future score specifications}
+\begin{tabular}{llll}
+\toprule
+method & common firms & rho & shared top3 \\ \midrule
+Linear & 8 & 1 & 3 \\
+Kernel logistic & 8 & 0.95238 & 3 \\
+Forest & 8 & 0.90476 & 3 \\
+Boosting & 8 & 0.90476 & 3 \\
+Year only & 8 & 0.97619 & 3 \\
+Exclude known self & 8 & 1 & 3 \\
+Recipe & 7 & 0.78571 & 3 \\
+2023–24 extension & 8 & 0.57143 & 2 \\
+\bottomrule\end{tabular}
+\par\smallskip{\scriptsize\path{step4/stability.csv}}\end{table}
+
+
+
+\begin{table}[H]\centering\small\caption{Forecast correlations against shuffled reference intervals}
+\resizebox{\linewidth}{!}{\begin{tabular}{lllllll}
+\toprule
+freeze & method & outcome & firms & rho & shuffle05 & shuffle95 \\ \midrule
+2014 & forecast & later\_quality & 14 & 0.070498 & -0.38139 & 0.53825 \\
+2014 & forecast & impact5 & 15 & 0.3 & -0.36071 & 0.46179 \\
+2014 & forecast & later\_activity & 15 & -0.084382 & -0.46024 & 0.36482 \\
+2017 & forecast & later\_quality & 23 & 0.24929 & -0.38141 & 0.32587 \\
+2017 & forecast & impact5 & 35 & -0.066251 & -0.19344 & 0.22357 \\
+2017 & forecast & later\_activity & 35 & -0.29994 & -0.24792 & 0.26147 \\
+2020 & forecast & later\_quality & 27 & 0.3866 & -0.27885 & 0.31295 \\
+2020 & forecast & impact5 & 40 & 0.21589 & -0.25431 & 0.25249 \\
+2020 & forecast & later\_activity & 40 & 0.17964 & -0.25343 & 0.27319 \\
+\bottomrule\end{tabular}}
+\par\smallskip{\scriptsize\path{step4/rolling_freezes.csv}}\end{table}
+
+
+
+\begin{figure}[H]\centering\includegraphics[width=0.93\linewidth,height=.53\textheight,keepaspectratio]{appendix/figures/step4_future_potential.png}\caption{Future potential in the primary publication cohort}\end{figure}
+

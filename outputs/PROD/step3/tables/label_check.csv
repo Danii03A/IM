@@ -1,0 +1,7 @@
+split;manual_label;labelled;step0;focus
+calibration;CORE;28;15;9
+calibration;ENABLING;37;27;18
+calibration;OUT_OF_SCOPE;135;40;19
+holdout;CORE;17;11;7
+holdout;ENABLING;15;11;9
+holdout;OUT_OF_SCOPE;68;21;5

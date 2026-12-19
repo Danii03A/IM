@@ -1,0 +1,50 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,graphicx,booktabs,float,caption,subcaption,enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage[expansion=false]{microtype}
+\setlength{\textwidth}{450pt}
+\setlength{\oddsidemargin}{10pt}
+\setlength{\emergencystretch}{3em}
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\a\do\b\do\c\do\d\do\e\do\f\do\0\do\1\do\2\do\3\do\4\do\5\do\6\do\7\do\8\do\9}
+\makeatother
+\setcounter{tocdepth}{1}
+\title{Utility-scale electricity storage\\Technical appendix to the Enel recommendation}
+\author{Team 12 $\cdot$ Innovation Management\\Politecnico di Torino}
+\date{}
+\begin{document}
+\maketitle
+\noindent This appendix documents the evidence behind the presentation, following the Project Work kickoff \citep{course}. The statistical unit is a DOCDB patent family unless the text specifies applications, applicants or fractional credits. Protection and technology statistics describe the retrieved patent population.
+\paragraph{Reproducibility.} Analysis notebooks and Step 0 configuration: \url{https://github.com/Danii03A/IM/tree/94f89de3161408c913be2db4d63283bbe1d3e497}. Each section identifies its production tables. Compile this document from the repository root with \texttt{latexmk -pdf main.tex}. Compilation uses the committed section bodies and figures and needs no TIP connection. To refresh the sections after reproducing the production outputs, run \texttt{python appendix/build.py} with pandas and Pandoc installed. Preserve the baseline CSV exports when refreshing optional TIP diagnostics. Values in formatted tables are rounded for display.
+\tableofcontents
+\clearpage
+\setcounter{section}{-1}
+\section{Data collection from TIP}
+\input{appendix/step0}
+\clearpage\section{General description of the sector}
+\input{appendix/step1}
+\clearpage\section{Competitive landscape}
+\input{appendix/step2}
+\clearpage\section{Present value of selected portfolios}
+\input{appendix/step3}
+\clearpage\section{Future potential of recent inventions}
+\input{appendix/step4}
+\clearpage\section{The Magic Quadrant}
+\input{appendix/step5}
+\clearpage\section{Strategic analysis and recommendation}
+\input{appendix/step6}
+\section*{AI usage}
+OpenAI Codex assisted with notebook development, execution checks, drafting and assembling this appendix from the saved project outputs. Team members should add any other tools used and confirm their own review before submission.
+\section*{Individual contributions}
+\begin{tabular}{lll}\toprule
+Team member & Student ID & Contribution (team to confirm)\\\midrule
+Luca & Pending & Pending\\
+Daniele & Pending & Pending\\
+Matteo & Pending & Pending\\
+Amir & Pending & Pending\\
+Anastasia & Pending & Pending\\\bottomrule
+\end{tabular}
+\nocite{epo,catalogue}
+\input{appendix/references}
+\end{document}

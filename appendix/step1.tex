@@ -1,0 +1,156 @@
+\label{sec:step1}
+
+\[\mathrm{CAGR}_{a,b}=(N_b/N_a)^{1/(b-a)}-1,\quad I_k=\sum_f1_{k\in K_f}/N,\quad C_k=\sum_{f:k\in K_f}1/|K_f|.\] Incidence counts each matching family; fractional composition allocates one unit across its subclasses. Report the unclassified stratum explicitly.
+
+\textbf{Enel · Team 12 · Innovation Management · Politecnico di Torino}\\
+Step 1 follows the Project Work kickoff (pp.~10 and 15). Run with \texttt{dataset.csv} beside this notebook or in the team's \texttt{outputs/PROD} folder. All results come from that file. Figures measure patent activity within the Step 0 search perimeter, not installations or revenue.
+
+
+\subsection{Counting inventions and interpreting Step 0}\label{counting-inventions-and-interpreting-step-0}
+
+One row represents a DOCDB family. Its representative application supplies the title and abstract. The family can contain multiple applications and filing offices. Step 0 \citep{source1} stores the earliest valid filing year as a priority proxy. Publication dates measure visibility. We exclude flagged years from comparisons and use adjacent four-year windows to dampen annual volatility.
+
+Each similarity is the maximum cosine similarity to a set of reference texts. Step 0 accepted either positive anchor subject to similarity and a margin over out-of-scope text. That rule selects the sample and allows overlap. It supplies no exclusive CORE threshold. We retain every accepted family and label its \textbf{closer} anchor, physical plant as CORE and grid software as ENABLING. Subtracting the same negative score leaves the ordering unchanged. These are proxies for emphasis. Physical integration can also enable storage, and a narrow lead is weak evidence.
+
+
+\subsection{Geography rules applied before comparisons}\label{geography-rules-applied-before-comparisons}
+
+Step 0 stores \textbf{sets} of applicant countries and filing offices. Blank tokens also occur alongside known countries. Following the team's manual investigation, replace each unknown country token with CN, retain observed codes and deduplicate within family. This assumption can introduce a CN link into a mixed record. Split one credit equally over the resulting distinct countries. Keep the raw field, flags and a sensitivity calculation. A blank token may reflect missing metadata on a second filing by the same applicant.
+
+WO indicates a PCT route. Count distinct non-WO offices separately, including regional offices such as EP. The file has no inventor countries, first-filing office or country-to-applicant links.
+
+
+\subsection{Scale and sources of growth}\label{scale-and-sources-of-growth}
+
+CAGR compounds over the number of years between endpoints. The comparison below separates family volumes from the subset with a WO filing. Growth contributions add within each split. The WO subset overlaps both roles and regions.
+
+
+\textbf{Growth accelerated.} Annual filings rose from 787 in 2010 to 7,777 in 2023. CAGR roughly doubled from 15.5\% in 2016--19 to 31.5\% in 2020--23. Comparing totals over those windows, ENABLING contributed 73.3\% of the 11,846 additions. WO families increased 27\%, well below overall growth of 122\%. The shaded cohorts are too recent to establish a reversal.
+
+
+\subsection{Technology mix}\label{technology-mix}
+
+\textbf{Incidence} credits each distinct subclass once per family. \textbf{Composition} divides one family by its number of subclasses. Both use all families as denominator, retaining unclassified records. Official subclass titles follow the CPC title list \citep{source2} as transcribed in the team notebook \citep{source3}.
+
+
+\textbf{Networks gained weight.} Y02E reaches more families, but H02J receives more fractional credit and gained 6.76 percentage points. H02J accounts for 39.3\% of ENABLING credit versus 8.6\% of CORE. G06Q also gained ground. Y02E is a cross-cutting climate tag, so its falling share cannot establish a retreat from clean energy. Classification revisions, retrospective tagging and missing codes can change the mix.
+
+
+\subsection{Storage media and enabling functions}\label{storage-media-and-enabling-functions}
+
+Use specific mentions in the representative title or abstract plus selected CPC prefixes. A mention signals relevance, not necessarily the claimed novelty. Tags overlap and cannot be summed. Untagged families remain in the denominator. The two anchor labels describe emphasis independently of these tags.
+
+
+\textbf{Integration grew faster than the sector.} Grid connection and conversion gained 9.7 points and dispatch gained 4.2. The hydrogen pathway rose from 143 to 802 mentions, a large percentage gain from a small base. Production alone does not demonstrate electricity reconversion. Broad battery mentions rose from 2,820 to 5,291 but fell from 29.1\% to 24.6\% of families. Thermal storage added 1,029 families while losing 0.6 points. Flow batteries also grew in count but lost share. Sparse sodium mentions cannot support a reliable trend. Technology-specific counts depend on disclosure vocabulary and CPC coverage.
+
+
+\subsection{Applicant location and filing footprint}\label{applicant-location-and-filing-footprint}
+
+Applicant credit approximates ownership location. Filing incidence shows where applicants filed, including international routes, regardless of grant. Offices overlap. To test how much the result depends on the CN assumption, compare credit with directly recorded CN and count families with no CN filing independently.
+
+
+\textbf{Most growth is tied to Chinese filings.} Corrected non-CN applicant credit increased only 4.3\%. Independently, families without a CN filing fell from 2,874 to 2,739. CN-only families rose from 5,656 to 16,885. The location of filing is much better observed than ownership. Of the recent 86.4\% CN applicant share, 82.5 percentage points come from the assumption. Correcting only wholly missing sets would yield 83.1\%. Outside CN, Japan gained credit while Korea and the US lost some. Apparent specialisation in dispatch and the greater flow-battery incidence elsewhere are therefore hypotheses for verification.
+
+
+\subsection{How far does protection extend?}\label{how-far-does-protection-extend}
+
+Compare the same recent cohorts. WO may never reach a national phase. A single office can be foreign or regional, so we avoid calling every single-office family domestic. A stricter home-only proxy requires one attributed country and exactly one matching national filing code. Mixed-origin families are excluded from that proxy's denominator. The imputation can mechanically increase the CN home-only estimate.
+
+
+\textbf{Protection varies by technology and geography.} Recent CORE families used WO more frequently than ENABLING families (15.5\% versus 9.1\%). CN-attributed credit reached fewer non-WO offices on average (1.15 versus 2.05 elsewhere). Battery monitoring shows broader protection than dispatch (20.2\% versus 4.9\% across multiple offices). The mix of countries, age of filings and imputed origins can all affect these comparisons. Geographic breadth alone cannot identify patent quality or private know-how.
+
+
+\subsection{Patents and secrecy serve different purposes}\label{patents-and-secrecy-serve-different-purposes}
+
+\textbf{Academic evidence.} Cohen, Nelson \& Walsh (2000), NBER 7552 \citep{source4} document the importance of secrecy, lead time and complementary production and marketing capabilities in US manufacturing. Arundel (2001), Research Policy 30, 611--624 \citep{source5} finds a relative preference for secrecy especially among smaller European innovators. These surveys help explain why a cell design visible on teardown can reward patenting while hidden process parameters, yields and quality controls can favour secrecy. Neither survey estimates storage-specific secrecy rates.
+
+\textbf{Sector and country evidence.} The IEA and EPO's \emph{Innovation in Batteries and Electricity Storage} (2020) documents battery innovation using international patent families. Its international selection differs from our inclusion of single-office families. Dang \& Motohashi (2015), China Economic Review 35, 137--155 \citep{source6} show that Chinese patent subsidies can affect filing behaviour and quality indicators. Their historical evidence cautions against equating volume with leadership. It cannot explain the cause of the increase here.
+
+\textbf{Company disclosures.} Fluence Energy, FY2025 Form 10-K, Item 1 \citep{source7} discusses patents, trade secrets and confidentiality. Deployed integration routines, operating data and dispatch tuning can remain proprietary even when hardware is patented. Tesla's 12 June 2014 pledge \citep{source8} illustrates a different incentive, encouraging ecosystem adoption by promising non-enforcement for good-faith use while retaining ownership. These are individual strategies.
+
+\textbf{Transfer policy.} The MOFCOM and MOST revision of China's \emph{Catalogue of Technologies Prohibited and Restricted from Export} (15 July 2025) places specified battery cathode material preparation and lithium extraction or processing technologies under export restrictions. For a transfer to Enel, check technical specifications and licensing requirements separately from patent ownership. This is neither a blanket ban on battery exports nor evidence of how often firms use secrecy. The revision postdates the comparison windows.
+
+\emph{Source scope.} The CPC wording comes via the team transcription. Direct publisher access to the CPC list, Fluence report and Chinese catalogue was blocked during preparation. Check the original texts before quoting them or relying on precise legal coverage.
+
+
+\subsection{Enel \textbar{} What to take into the competitive analysis}\label{enel-what-to-take-into-the-competitive-analysis}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+
+\item
+  \textbf{Scope.} Storage media span batteries, heat, pumped hydro, compressed air, mechanical systems and hydrogen pathways. Dispatch, conversion, monitoring and safety connect them to the grid.
+\item
+  \textbf{Size.} The selected sample contains 63,352 DOCDB families. The 42,144 through 2023 support historical comparisons. English-text and relevance filters limit coverage.
+\item
+  \textbf{Direction.} Family volume more than doubled between four-year windows. The larger increase came from ENABLING inventions.
+\item
+  \textbf{Leading classes.} H02J and Y02E together receive just over half of complete-cohort fractional credit.
+\item
+  \textbf{Shift.} Grid interfaces and dispatch gained share. Growth in thermal and flow storage volumes did not keep pace.
+\item
+  \textbf{Location.} CN dominates observed filing activity. The applicant estimate is highly assumption-dependent. Neither series locates inventors.
+\item
+  \textbf{Appropriability.} Patenting is extensive. Private manufacturing expertise, integration software and operating data plausibly protect additional value that patent counts miss. The evidence cannot quantify the balance.
+\end{enumerate}
+
+\textbf{Next step.} Compare suppliers within similar technologies and filing geographies. Test deployment experience, warranties, software rights and access to operating data alongside patents. Reuse the family index, year proxy, role, fractional country weights and overlapping tags below. Keep applicant spellings until application-level records can verify aliases and subsidiaries. Never pair independently aggregated countries and names by position.
+
+
+The executed family audit counts 98,402 applications. Absolute plant/software score gaps at the tenth, fiftieth and ninetieth percentiles are 0.041, 0.149 and 0.359. The CN assumption affects 53,142 families, including 6,731 with mixed records. The official subclass descriptions transcribed in the project follow.
+
+\paragraph{H02J} Circuit arrangements or systems for supplying or distributing electric power; systems for storing electric energy
+
+\paragraph{Y02E} [Tag] Reduction of GHG emissions related to energy generation, transmission or distribution (incl. energy storage)
+
+\paragraph{G06Q} ICT specially adapted for administrative, commercial, financial, forecasting or market dispatch purposes
+
+\paragraph{H01M} Processes or means (e.g. batteries, fuel cells) for direct conversion of chemical energy into electrical energy
+
+\paragraph{Y04S} [Tag] Systems integrating technologies related to power network operation, communication or IT (Smart Grids)
+
+\paragraph{H02M} Apparatus for conversion between AC/AC, AC/DC, or DC/DC (power converters and inverters)
+
+\subsection{Numerical evidence}
+
+
+\begin{table}[H]\centering\small\caption{Dominant subclasses in complete cohorts}
+\begin{tabular}{llll}
+\toprule
+subclass & families & incidence pct & share pct \\ \midrule
+H02J & 23891 & 56.689 & 26.197 \\
+Y02E & 26324 & 62.462 & 25.888 \\
+G06Q & 4234 & 10.047 & 3.4664 \\
+H01M & 3879 & 9.2042 & 3.249 \\
+Y04S & 4712 & 11.181 & 3.1287 \\
+H02M & 3519 & 8.3499 & 2.6996 \\
+\bottomrule\end{tabular}
+\par\smallskip{\scriptsize\path{step1/tables/subclass_rank.csv}}\end{table}
+
+
+
+\begin{table}[H]\centering\small\caption{Protection routes and mean family breadth}
+\begin{tabular}{llll}
+\toprule
+period & wo share & mean offices & applications \\ \midrule
+2016–2019 & 0.19663 & 1.49 & 1.806 \\
+2020–2023 & 0.11234 & 1.2754 & 1.433 \\
+\bottomrule\end{tabular}
+\par\smallskip{\scriptsize\path{step1/tables/protection.csv}}\end{table}
+
+
+
+\begin{figure}[H]\centering\includegraphics[width=0.93\linewidth,height=.53\textheight,keepaspectratio]{appendix/figures/step1_mix.png}\caption{Fractional CPC composition}\end{figure}
+
+
+
+\begin{figure}[H]\centering\includegraphics[width=0.93\linewidth,height=.53\textheight,keepaspectratio]{appendix/figures/step1_volume.png}\caption{Family filings, the PCT route and incomplete cohorts}\end{figure}
+
+
+
+\begin{figure}[H]\centering\includegraphics[width=0.93\linewidth,height=.53\textheight,keepaspectratio]{appendix/figures/step1_segments.png}\caption{Technology media and functions}\end{figure}
+
+
+
+\begin{figure}[H]\centering\includegraphics[width=0.93\linewidth,height=.53\textheight,keepaspectratio]{appendix/figures/step1_geography.png}\caption{Applicant geography and filing routes}\end{figure}
+
