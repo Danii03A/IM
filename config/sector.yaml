@@ -3,6 +3,7 @@ PATSTAT_ENV: PROD
 CURRENT_YEAR: 2026
 CSV_SEP: ;
 START_YEAR: 1990
+MODEL_REVISION: a315e15100a9521ce9f43448bce1974d11a7a209
 MODEL_ID: graziasveva93/sbert-adapt-ub
 BATCH_SIZE: 64
 DB_CHUNK: 1000
@@ -430,3 +431,566 @@ STEP1:
     EP: "EPO (Europe)"
     WO: "WIPO (PCT)"
     UNKNOWN: "Unknown / Missing"
+
+analysis:
+  rank_interval: [0.05, 0.95]
+  windows:
+    previous:
+    - 2014
+    - 2018
+    recent:
+    - 2019
+    - 2023
+    mature:
+    - 2010
+    - 2018
+    early_share:
+    - 2010
+    - 2013
+    retention:
+    - 2014
+    - 2021
+    trend_start: 2005
+    observation_end: '2025-12-31'
+    grant:
+    - 1900
+    - 2020
+    handoff:
+    - 2022
+    - 2023
+  semantic:
+    similarity: 0.65
+    margin: 0.05
+  focus:
+    architecture: pumped (?:storage|hydro\w*)|compressed air energy storage|liquid air
+      energy storage|redox flow|flow batter\w*|carnot batter\w*|molten salt storage|gravity
+      energy storage
+    medium: storage|stored energy|bess|batter\w*|accumulators?|flywheels?|supercapacitors?
+    system: utility scale|grid scale|stationary|energy storage (?:power )?(?:station|plant)|power
+      plants?|power stations?|substations?|micro ?grids?|frequency regulation|peak shaving|wind
+      farms?|large scale energy storage
+    context: grid|power network|power generation|wind power|solar power|renewable energy|industrial|megawatts?|load
+      levelling|load leveling|virtual power plant
+    other: vehicles?|automotive|traction|household|home|residential|portable|electric
+      cars?
+  step0:
+    holdout_divisor: 3
+    min_labels_per_class: 3
+  step1:
+    subclass_titles:
+      G06Q: INFORMATION AND COMMUNICATION TECHNOLOGY [ICT] SPECIALLY ADAPTED FOR ADMINISTRATIVE,
+        COMMERCIAL, FINANCIAL, MANAGERIAL OR SUPERVISORY PURPOSES; SYSTEMS OR METHODS
+        SPECIALLY ADAPTED FOR ADMINISTRATIVE, COMMERCIAL, FINANCIAL, MANAGERIAL OR SUPERVISORY PURPOSES,
+        NOT OTHERWISE PROVIDED FOR
+      H01M: PROCESSES OR MEANS, e.g. BATTERIES, FOR THE DIRECT CONVERSION OF CHEMICAL
+        ENERGY INTO ELECTRICAL ENERGY
+      H02J: ELECTRIC POWER NETWORKS; CIRCUIT ARRANGEMENTS OR SYSTEMS FOR SUPPLYING OR
+        DISTRIBUTING ELECTRIC POWER; SYSTEMS FOR STORING ELECTRIC ENERGY
+      H02M: APPARATUS FOR CONVERSION BETWEEN AC AND AC, BETWEEN AC AND DC, OR BETWEEN
+        DC AND DC, AND FOR USE WITH MAINS OR SIMILAR POWER SUPPLY SYSTEMS; CONVERSION
+        OF DC OR AC INPUT POWER INTO SURGE OUTPUT POWER; CONTROL OR REGULATION THEREOF
+        (transformers H01F; dynamo-electric converters H02K47/00; controlling transformers,
+        reactors or choke coils, control or regulation of electric motors, generators
+        or dynamo-electric converters H02P)
+      Y02E: REDUCTION OF GREENHOUSE GAS [GHG] EMISSIONS, RELATED TO ENERGY GENERATION,
+        TRANSMISSION OR DISTRIBUTION
+      Y04S: SYSTEMS INTEGRATING TECHNOLOGIES RELATED TO POWER NETWORK OPERATION, COMMUNICATION
+        OR INFORMATION TECHNOLOGIES FOR IMPROVING THE ELECTRICAL POWER GENERATION, TRANSMISSION,
+        DISTRIBUTION, MANAGEMENT OR USAGE, i.e. SMART GRIDS
+    unknown_countries:
+    - ''
+    - XX
+    - ZZ
+    - UNKNOWN
+    - N/A
+    multi_offices: 2
+    window_length: 4
+    media:
+      Battery systems (broad):
+      - batter(?:y|ies)|bess
+      - - H01M10/
+      Lithium batteries:
+      - lithium ion|li ion|lithium battery|lithium iron phosphate|lifepo4
+      - - H01M10/052
+      Sodium batteries:
+      - sodium ion|sodium sulfur|sodium sulphur|sodium battery|na ion battery
+      - []
+      Flow batteries:
+      - flow batter\w*|redox flow|vanadium flow
+      - - H01M8/18
+      Hydrogen pathway:
+      - hydrogen storage|hydrogen production|power to gas|green hydrogen|electroly[sz]er\w*
+      - []
+      Thermal storage:
+      - thermal energy storage|heat storage|cold storage|molten salt|thermal storage
+      - - F28D20/
+      Pumped hydro:
+      - pumped storage|pumped hydro\w*|pump turbine\w*
+      - - F03B13/06
+      Compressed air:
+      - compressed air energy storage|compressed air storage|caes
+      - - F02C6/16
+      Flywheel or gravity:
+      - flywheel\w*|gravity energy storage|gravitational energy storage
+      - []
+    functions:
+      Grid connection and conversion:
+      - grid connected|grid connection|grid integration|power converter\w*|inverter\w*
+      - - H02M
+        - H02J3/28
+        - H02J3/32
+      Energy management and dispatch:
+      - energy management|optimal dispatch|dispatch\w*|scheduling|peak shaving|demand
+        response
+      - []
+      Battery monitoring and control:
+      - battery management|bms|state of charge|state of health|battery monitoring
+      - - G01R31/36
+      Safety and heat control:
+      - thermal runaway|thermal management|fire suppression|battery cooling|temperature
+        control
+      - - H01M10/6
+    trend_start: 2010
+  step2:
+    min_country_pairs: 5
+    intermediate_cut: 10
+    market_review:
+    - LG ELECTRONICS
+    - LG CHEM
+    - LG ENERGY SOLUTION
+    - LG NEW ENERGY
+    - SAMSUNG SDI
+    - SAMSUNG ELECTRONICS
+    - BYD
+    - CATL
+    - TESLA
+    - TESLA MOTORS
+    - FLUENCE ENERGY
+    - SUNGROW POWER SUPPLY
+    - HUAWEI DIGITAL POWER
+    - HUAWEI DIGITAL ENERGY TECHNOLOGY
+    - ESS TECH
+    - PANASONIC IP MANAGEMENT
+    - KOBE STEEL
+    - TOSHIBA
+    - GENERAL ELECTRIC
+    corporate_script_suffixes: '|株式会社|有限公司|주식회사'
+    grid_affiliate_pattern: ^(?:(?:NANJING )?NARI |CHINA ELECTRIC POWER RESEARCH INSTITUTE$)
+    min_lotka_points: 3
+    firm_quantiles:
+    - 0.5
+    - 0.9
+    - 0.95
+    - 0.99
+    legal: \b(?:CO|COMPANY|LTD|LIMITED|INC|INCORPORATED|CORP|CORPORATION|GMBH|AG|LLC|PLC|BV|SA|SPA|SRL|KK|AB|OY|NV|SAS|KGAA|GMBH
+      AND CO KG|KG|MBH|UG|SP Z O O|S R O|Z O O|ZRT|KFT|OOO|OAO|PJSC|PTE|PVT|SDN BHD|BERHAD|PCL)\b
+    missing_names:
+    - ''
+    - '-'
+    - N/A
+    - NAN
+    - NONE
+    - 'NULL'
+    - UNKNOWN
+    aliases:
+      CHINA ELECTRICAL EQUIPMENT GROUP: '^(?:XUJI (?:ELECTRIC|GROUP)|XJ (?:ELECTRIC|GROUP)|XUCHANG
+        XJ SOFTWARE TECHNOLOGY|PINGGAO GROUP(?: ENERGY STOR(?:AGE|ING) TECHNOLOGY)?)$'
+      STATE GRID: '\bSTATE GRID\b|^SGCC$|^CHINA ELECTRIC POWER RESEARCH INSTITUTE$|^(?:NARI
+        (?:GROUP|TECHNOLOGY(?: DEVELOPMENT)?|RELAYS(?: ELECTRIC)?)|NANJING NARI RELAYS
+        ENGINEERING TECHNOLOGY)$'
+      CHINA SOUTHERN POWER GRID: \b(?:CHINA SOUTHERN|GUANGDONG|GUIZHOU) POWER GRID\b|^SHENZHEN
+        POWER SUPPLY BUREAU$|^ELECTRIC POWER RESEARCH INSTITUTE CO LTD CSG$
+      CHINA HUANENG GROUP: ^CHINA HUANENG GROUP$|^HUANENG CLEAN ENERGY RESEARCH INSTITUTE$|^XI
+        ?AN THERMAL POWER RESEARCH INSTITUTE$
+      CHINA THREE GORGES: '^CHINA THREE GORGES(?: GROUP)?$'
+      POWERCHINA: ^POWERCHINA (?:GUIYANG ENGINEERING|HUADONG ENGINEERING|CHENGDU ENGINEERING|ZHONGNAN
+        ENGINEERING)$|^POWER CONSTRUCTION CORPORATION OF CHINA$
+      TOYOTA MOTOR: ^TOYOTA (?:MOTOR|JIDOSHA)$
+      CATL: ^(?:NINGDE )?CONTEMPORARY AMPEREX TECH(?:NOLOGY)?$
+      HUAWEI DIGITAL POWER: ^HUAWEI DIGITAL POWER TECH(?:NOLOGIES|NOLOGY)?$
+      SUNGROW POWER SUPPLY: '^SUNGROW POWER SUPPLY(?: NANJING)?$'
+      GS YUASA INTERNATIONAL: ^GS YUASA (?:INT|INTERNATIONAL)$|^株式会社GSユアサ$
+      KOREA ELECTRIC POWER: ^(?:KR ELECT|KOREA ELECTRIC) POWER$
+      NORTH CHINA ELECTRIC POWER UNIVERSITY: '^NORTH CHINA ELECTRIC POWER UNIVERSITY(?:
+        BAODING)?$'
+      SUMITOMO ELECTRIC INDUSTRIES: ^SUMITOMO ELECT(?:RIC INDUSTRIES|RIC IND| IND)$
+      GENERAL ELECTRIC: ^GENERAL ELECT(?:RIC)?$
+      XIAN JIAOTONG UNIVERSITY: ^XI ?AN JIAO ?TONG UNIVERSITY$
+    reviewed:
+      LG ELECTRONICS: LG ELECTRONICS
+      LG CHEM: LG CHEM
+      SAMSUNG SDI COMPANY: SAMSUNG SDI
+      SAMSUNG SDI CO., LTD.: SAMSUNG SDI
+      SAMSUNG ELECTRONICS COMPANY: SAMSUNG ELECTRONICS
+      SAMSUNG ELECTRO-MECHANICS COMPANY: SAMSUNG ELECTRO MECHANICS
+      SAMSUNG GWANGJU ELECTRONICS COMPANY: SAMSUNG GWANGJU ELECTRONICS
+      KABUSIKI KAJSJA TOSIBA: TOSHIBA
+      TOSHIBA CORPORATION: TOSHIBA
+      KABUSHIKI KAISHA TOSHIBA: TOSHIBA
+      KOBE STEEL: KOBE STEEL
+      HITACHI: HITACHI
+      HITACHI ENGINEERING & SERVICES COMPANY: HITACHI ENGINEERING AND SERVICES
+      PANASONIC CORPORATION: PANASONIC
+      PANASONIC ELECTRIC WORKS: PANASONIC ELECTRIC WORKS
+      PANASONIC INTELLECTUAL PROPERTY: PANASONIC IP MANAGEMENT
+      PANASONIC INTELLECTUAL PROPERTY MANAGEMENT CO., LTD.: PANASONIC IP MANAGEMENT
+      MITSUBISHI ELECTRIC CORPORATION: MITSUBISHI ELECTRIC
+      MITSUBISHI HEAVY INDUSTRIES: MITSUBISHI HEAVY INDUSTRIES
+      GE (GENERAL ELECTRIC COMPANY): GENERAL ELECTRIC
+      SUMITOMO ELECTRIC INDUSTRIES: SUMITOMO ELECTRIC INDUSTRIES
+      TOYOTA MOTOR CORPORATION: TOYOTA MOTOR
+      GREE ELECTRIC APPLIANCES: GREE ELECTRIC APPLIANCES INC OF ZHUHAI
+      SIEMENS: SIEMENS
+    state:
+    - CHINA ELECTRICAL EQUIPMENT GROUP
+    - CHINA HUANENG GROUP
+    - CHINA SOUTHERN POWER GRID
+    - CHINA THREE GORGES
+    - POWERCHINA
+    - STATE GRID
+    universities:
+    - HOHAI UNIVERSITY
+    - HUAZHONG UNIVERSITY OF SCIENCE AND TECHNOLOGY
+    - NANJING INSTITUTE OF TECHNOLOGY
+    - NORTH CHINA ELECTRIC POWER UNIVERSITY
+    - SHANDONG UNIVERSITY
+    - SHANGHAI UNIVERSITY OF ELECTRIC POWER
+    - SOUTHEAST UNIVERSITY
+    - TIANJIN UNIVERSITY
+    - TSINGHUA UNIVERSITY
+    - WUHAN UNIVERSITY
+    - XIAN JIAOTONG UNIVERSITY
+    - ZHEJIANG UNIVERSITY
+    approved:
+    - AUTONETWORKS
+    - FORD
+    - SOLAREDGE
+    - VESTAS
+    excluded:
+    - AP
+    - BX
+    - EA
+    - EM
+    - EP
+    - GC
+    - IB
+    - OA
+    - WO
+    - XX
+    - ZZ
+    affected:
+    - H02J2101
+    - H02J2103
+    - H02J2105
+    - H02J2107
+    - H02J2207
+    choices:
+      STATE GRID:
+      - Dispatch and control
+      - Benchmark the dispatch leader and test whether citation influence follows scale.
+      CHINA HUANENG GROUP:
+      - Thermal storage
+      - Compare heat storage and compressed air as alternatives for longer discharge.
+      SUNGROW POWER SUPPLY:
+      - Grid integration
+      - Compare a growing inverter portfolio with grid integration experience.
+      HUAWEI DIGITAL POWER:
+      - Power conversion
+      - Check converter protection and controls against Sungrow despite a thin prior
+        base.
+      CATL:
+      - Battery mentions
+      - Use a growing battery portfolio as the cell and monitoring comparison.
+      ESS TECH:
+      - Flow batteries
+      - Test a focused flow portfolio despite the segment losing relative share.
+      ANHUI YOUSAI TECHNOLOGY:
+      - Compressed air
+      - Investigate a new, specialised air portfolio and dependence on joint filings.
+      BEIJING HONG HUI INTERNATIONAL ENERGY TECHNOLOGY DEVELOPMENT:
+      - Flywheels
+      - Assess a focused entrant for short bursts of power and frequent cycling.
+    minimum: 5
+    large: 20
+    floor: 30
+    cofile_min: 5
+    overlap: 0.8
+    legacy_cutoff: 2021
+    silence_years: 3
+    retention_years: 2
+    min_growth_pct: 100
+    min_country_entities: 10
+    min_specialist_share: 0.5
+    rolling_years: 3
+    patterns:
+      regional_variant: OF AMERICA|CHINA|OESTERREICH|OSTERREICH
+      utility_institute: POWER GRID|ELECTRIC POWER RESEARCH|HUANENG|STATE
+        GRID|THERMAL POWER RESEARCH
+      public_sector: GOV|NON.?PROFIT|PUBLIC
+      university_name: UNIVERSIT|COLLEGE|HOCHSCHULE|POLITECNICO|大学
+      appliance_companies: \b(?:GREE|HAIER|MIDEA)\b
+      research_name: INSTITUT|ACADEMY|LABORATOR
+      government_name: ^MINISTRY|^GOVERNMENT|^DEPARTMENT OF
+      university_sector: UNIVERSIT|HIGHER EDUCATION
+      research_sector: HOSPITAL|RESEARCH
+      individual_sector: INDIVIDUAL|PERSON
+      company_sector: COMPANY|CORPORAT|BUSINESS
+  step3:
+    europe:
+    - EP
+    - AT
+    - BE
+    - BG
+    - CH
+    - CY
+    - CZ
+    - DE
+    - DK
+    - EE
+    - ES
+    - FI
+    - FR
+    - GB
+    - GR
+    - HR
+    - HU
+    - IE
+    - IS
+    - IT
+    - LI
+    - LT
+    - LU
+    - LV
+    - MC
+    - MT
+    - NL
+    - 'NO'
+    - PL
+    - PT
+    - RO
+    - RS
+    - SE
+    - SI
+    - SK
+    - SM
+    - TR
+    - AL
+    - MK
+    - ME
+    other_regions:
+    - - US
+      - CA
+      - MX
+    - - CN
+      - JP
+      - KR
+      - TW
+      - HK
+    minimum_regions: 2
+    profile_min_families: 3
+    weights:
+      volume: 0.2
+      influence: 0.3
+      success: 0.2
+      globalization: 0.3
+    mature_min: 7
+    recent_min: 5
+    small: 20
+    panel_size: 9
+    peer_min: 20
+    draws: 3000
+    weight_concentration: 20
+    rising_growth: 2
+    rising_seats: 2
+    citation_years:
+    - 3
+    - 5
+    - 7
+    alternative_panel_sizes:
+    - 7
+    - 11
+  step4:
+    public_research_sector: UNIVERS|GOV|NON.?PROFIT|RESEARCH
+    importance_repeats: 5
+    minimum_correlation_pairs: 3
+    paired_interval:
+    - 0.025
+    - 0.975
+    train:
+    - 2000
+    - 2013
+    test:
+    - 2017
+    - 2018
+    primary:
+    - 2021
+    - 2022
+    extension:
+    - 2023
+    - 2024
+    freeze_years:
+    - 2014
+    - 2017
+    - 2020
+    recipe:
+      destinations: 0.3
+      hot: 0.25
+      new_pair: 0.25
+      text_distance: 0.2
+    quantile: 0.8
+    peer_min: 30
+    draws: 2000
+    paired_draws: 180
+    seed: 42
+    linear_C: 0.5
+    client_keys:
+    - ENEL
+    - ENEL X
+    - ENEL X NORTH AMERICA
+    - ENEL X WAY
+    - ENERNOC
+    - ENDESA GENERACION
+    - ENEL GREEN POWER
+    - E DISTRIBUZIONE
+    momentum_years: 3
+    young_years: 5
+    minimum_prior_group_count: 5
+    text_lookback: 5
+    minimum_titles: 20
+    feature_years: 1
+    citation_horizons:
+    - 3
+    - 5
+    reference_years: 5
+    validation_families: 10
+    rolling_families: 5
+    permutations: 100
+    recipe_concentration: 20
+    top_quantile: 0.9
+    freeze_score_years: 2
+    forest:
+      n_estimators: 150
+      min_samples_leaf: 15
+    boosting:
+      max_iter: 80
+      max_leaf_nodes: 9
+    kernel:
+      gamma: 0.04
+      n_components: 80
+    max_iter: 500
+    tfidf_min_df: 2
+  step5:
+    split_quantile: 0.5
+  step6:
+    specialization_threshold: 1
+  segments:
+    storage:
+      Battery mentions: batter(?:y|ies)|bess
+      Lithium: lithium ion|li ion|lithium iron phosphate|lifepo4|lfp batter\w*
+      Sodium: sodium (?:ion|sulfur|sulphur|metal halide)|na ion
+      Flow batteries: (?:redox )?flow batter\w*|redox flow|liquid flow cell\w*
+      Hydrogen: hydrogen (?:storage|production|energy)|power to gas|electroly[sz]er\w*
+      Thermal storage: (?:thermal energy|heat|cold|thermal|latent heat) storage|heat
+        accumulat\w*|molten salt
+      Pumped hydro: pumped (?:hydro\w*|storage)|pump turbine\w*
+      Compressed air: compressed air (?:energy )?storage|caes
+      Flywheels: flywheel\w*
+    functions:
+      Grid integration: grid (?:connected|connection|integration|frequency|support)|micro
+        ?grids?|frequency regulation
+      Power conversion: inverters?|power conversion|power converters?|bidirectional
+        converters?
+      Dispatch and control: dispatch\w*|schedul\w*|energy management|optimal operation|peak
+        shaving|load balancing
+      Battery monitoring: battery (?:management|monitor\w*)|bms|state of (?:charge|health)
+      Safety and cooling: thermal runaway|fire (?:suppression|extinguish\w*|protection)|thermal
+        management|battery cooling
+    cpc:
+      Thermal storage: F28D20/
+      Pumped hydro: F03B13/06
+      Flow batteries: H01M8/18
+      Power conversion: H02M
+  family_files:
+  - step0_utility_scale_storage_dataset.csv
+  - dataset.csv
+  query:
+    ipr_type: PI
+    min_applicant_position: 1
+    language: en
+    blocking:
+    - X
+    - I
+    search_origins:
+    - SEA
+    - ISR
+    applicant_origin: APP
+    examiner_origins:
+    - SEA
+    - ISR
+    - SUP
+    - EXA
+    invalid_year: 9999
+  # Table placeholders resolve to the mapped PATSTAT tables for the selected TIP environment.
+  # LIKE expressions are built from bound CPC prefixes, keywords or citation categories.
+  sql:
+    candidates: |
+      WITH flags AS (
+        SELECT appln_id,
+               MAX(CASE WHEN {direct} THEN 1 ELSE 0 END) AS direct,
+               MAX(CASE WHEN {broad} THEN 1 ELSE 0 END) AS broad,
+               MAX(CASE WHEN {grid} THEN 1 ELSE 0 END) AS grid
+        FROM {cpc}
+        WHERE ({direct}) OR ({broad}) OR ({grid})
+        GROUP BY appln_id
+      )
+      SELECT DISTINCT a.docdb_family_id
+      FROM {application} a
+      LEFT JOIN {title} t ON t.appln_id = a.appln_id AND t.appln_title_lg = :language
+      LEFT JOIN {abstract} b ON b.appln_id = a.appln_id AND b.appln_abstract_lg = :language
+      LEFT JOIN flags f ON f.appln_id = a.appln_id
+      WHERE a.ipr_type = :ipr_type AND a.docdb_family_id > 0
+        AND a.earliest_filing_year BETWEEN :first_year AND :last_year
+        AND (f.direct = 1 OR (f.broad = 1 AND f.grid = 1) OR ({title_match}) OR ({abstract_match}))
+    members_text: |
+      SELECT a.appln_id, a.docdb_family_id, a.appln_auth, a.appln_filing_year, a.earliest_filing_year,
+             a.earliest_publn_year, a.earliest_publn_date, a.granted, t.appln_title, t.appln_title_lg,
+             b.appln_abstract, b.appln_abstract_lg
+      FROM {application} a
+      LEFT JOIN {title} t ON t.appln_id = a.appln_id AND t.appln_title_lg = :language
+      LEFT JOIN {abstract} b ON b.appln_id = a.appln_id AND b.appln_abstract_lg = :language
+      WHERE a.docdb_family_id IN :ids AND a.ipr_type = :ipr_type
+    applicants: |
+      SELECT l.appln_id, p.person_id, p.psn_sector, p.han_name, p.psn_name, p.person_name, p.person_ctry_code
+      FROM {link} l JOIN {person} p ON l.person_id = p.person_id
+      WHERE l.appln_id IN :ids AND l.applt_seq_nr >= :min_position
+    classifications: |
+      SELECT appln_id, cpc_class_symbol FROM {cpc} WHERE appln_id IN :ids
+    citations: |
+      SELECT DISTINCT p.appln_id AS citing_appln_id, q.appln_id AS cited_appln_id,
+             a.docdb_family_id AS citing_fam, b.docdb_family_id AS cited_fam,
+             p.publn_date AS citing_publn_date, q.publn_date AS cited_publn_date, c.citn_origin
+      FROM {citation} c JOIN {publication} p ON c.pat_publn_id = p.pat_publn_id
+      JOIN {publication} q ON c.cited_pat_publn_id = q.pat_publn_id
+      JOIN {application} a ON a.appln_id = p.appln_id
+      JOIN {application} b ON b.appln_id = q.appln_id
+      WHERE p.appln_id IN :ids OR q.appln_id IN :ids
+    first_patent: |
+      SELECT p.person_id, p.psn_id, MIN(a.earliest_filing_year) AS first_patent_ever
+      FROM {person} p JOIN {person} sibling ON sibling.psn_id = p.psn_id
+      JOIN {link} l ON l.person_id = sibling.person_id JOIN {application} a ON a.appln_id = l.appln_id
+      WHERE p.person_id IN :ids AND p.psn_id > 0 AND l.applt_seq_nr >= :min_position
+        AND a.ipr_type = :ipr_type AND a.earliest_filing_year >= 1 AND a.earliest_filing_year < :invalid_year
+      GROUP BY p.person_id, p.psn_id
+    citing_first_publication: |
+      SELECT docdb_family_id, MIN(earliest_publn_date) AS first_pub FROM {application}
+      WHERE docdb_family_id IN :ids AND earliest_publn_year < :invalid_year GROUP BY docdb_family_id
+    pi_members: |
+      SELECT docdb_family_id, appln_id, granted, appln_auth, earliest_publn_date FROM {application}
+      WHERE docdb_family_id IN :ids AND ipr_type = :ipr_type
+    blocking: |
+      SELECT DISTINCT q.appln_id AS cited_app, a.docdb_family_id AS citing_fam
+      FROM {publication} q JOIN {citation} c ON c.cited_pat_publn_id = q.pat_publn_id
+      JOIN {category} k ON c.pat_publn_id = k.pat_publn_id
+        AND c.citn_replenished = k.citn_replenished AND c.citn_id = k.citn_id
+      JOIN {publication} p ON c.pat_publn_id = p.pat_publn_id JOIN {application} a ON a.appln_id = p.appln_id
+      WHERE q.appln_id IN :ids AND ({categories})

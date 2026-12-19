@@ -31,6 +31,9 @@ SECTOR_KEYWORDS = CONFIG["SECTOR_KEYWORDS"]
 ANCHORS_PHYSICAL_PLANT = CONFIG["ANCHORS_PHYSICAL_PLANT"]
 ANCHORS_GRID_SOFTWARE = CONFIG["ANCHORS_GRID_SOFTWARE"]
 ANCHORS_OUT_OF_SCOPE = CONFIG["ANCHORS_OUT_OF_SCOPE"]
+QUERY = CONFIG["analysis"]["query"]
+
+
 def configure_environment(environment):
     """Use one PATSTAT environment for both the database and output paths."""
     if environment not in {"TEST", "PROD"}:
@@ -59,202 +62,65 @@ def citation_counts(edges):
     return backward, forward
 
 def prepare():
-    from sqlalchemy import func, or_, and_, case
-
+    from sqlalchemy import bindparam, text
     from epo.tipdata.patstat import PatstatClient
-    from epo.tipdata.patstat.database.models import (
-        TLS201_APPLN,
-        TLS202_APPLN_TITLE,
-        TLS203_APPLN_ABSTR,
-        TLS206_PERSON,
-        TLS207_PERS_APPLN,
-        TLS224_APPLN_CPC,
-    )
+    from epo.tipdata.patstat.database import models
     from sentence_transformers import SentenceTransformer, util
 
-    def cpc_condition(prefixes):
-        symbol = func.replace(TLS224_APPLN_CPC.cpc_class_symbol, " ", "")
-        return or_(*[symbol.like(prefix + "%") for prefix in prefixes])
-
-    def keyword_condition(column):
-        return or_(*[func.lower(column).like("%" + kw + "%") for kw in SECTOR_KEYWORDS])
-
-    def chunks(values, size=DB_CHUNK):
-        for i in range(0, len(values), size):
-            yield values[i:i + size]
     AUDIT_DIR.mkdir(parents=True, exist_ok=True)
     if REVIEW_FILE.exists():
         raise FileExistsError(f"Prepared run exists in {AUDIT_DIR}. Use finalize or archive this directory for a fresh extraction.")
-    patstat = PatstatClient(env=PATSTAT_ENV)
-    db = patstat.orm()
-    def read_query(query):
-        rows = db.execute(query.statement)
-        return pd.DataFrame(rows.fetchall(), columns=list(rows.keys()))
+    db = PatstatClient(env=PATSTAT_ENV).orm()
+    quote_table = db.get_bind().dialect.identifier_preparer.format_table
+    tables = {name: quote_table(model.__table__) for name, model in {
+        "application": models.TLS201_APPLN, "title": models.TLS202_APPLN_TITLE,
+        "abstract": models.TLS203_APPLN_ABSTR, "person": models.TLS206_PERSON,
+        "link": models.TLS207_PERS_APPLN, "publication": models.TLS211_PAT_PUBLN,
+        "citation": models.TLS212_CITATION, "cpc": models.TLS224_APPLN_CPC,
+    }.items()}
+    sql = CONFIG["analysis"]["sql"]
+    params = dict(ipr_type=QUERY["ipr_type"], language=QUERY["language"],
+                  first_year=START_YEAR, last_year=CURRENT_YEAR, min_position=QUERY["min_applicant_position"])
 
-    direct = cpc_condition(CPC_DIRECT)
-    broad = cpc_condition(CPC_BROAD_STORAGE)
-    grid = cpc_condition(CPC_GRID_CONTEXT)
+    def like_any(column, values, key, pattern):
+        predicates = []
+        for i, value in enumerate(values):
+            name = f"{key}_{i}"
+            params[name] = pattern.format(value)
+            predicates.append(f"{column} LIKE :{name}")
+        return " OR ".join(predicates) or "1 = 0"
 
-    cpc_flags = (
-        db.query(
-            TLS224_APPLN_CPC.appln_id.label("appln_id"),
-            func.max(case((direct, 1), else_=0)).label("direct"),
-            func.max(case((broad, 1), else_=0)).label("broad"),
-            func.max(case((grid, 1), else_=0)).label("grid"),
-        )
-        .filter(or_(direct, broad, grid))
-        .group_by(TLS224_APPLN_CPC.appln_id).subquery()
-    )
+    matches = {key: like_any("REPLACE(cpc_class_symbol, ' ', '')", codes, key, "{}%")
+               for key, codes in [("direct", CPC_DIRECT), ("broad", CPC_BROAD_STORAGE), ("grid", CPC_GRID_CONTEXT)]}
+    matches["title_match"] = like_any("LOWER(t.appln_title)", SECTOR_KEYWORDS, "keyword", "%{}%")
+    matches["abstract_match"] = like_any("LOWER(b.appln_abstract)", SECTOR_KEYWORDS, "keyword", "%{}%")
 
-    english_title = and_(TLS201_APPLN.appln_id == TLS202_APPLN_TITLE.appln_id,
-                         TLS202_APPLN_TITLE.appln_title_lg == "en")
-    english_abstract = and_(TLS201_APPLN.appln_id == TLS203_APPLN_ABSTR.appln_id,
-                            TLS203_APPLN_ABSTR.appln_abstract_lg == "en")
+    def read_query(name, ids=None):
+        statement = text(sql[name].format(**tables, **matches))
+        values = params
+        if ids is not None:
+            statement = statement.bindparams(bindparam("ids", expanding=True))
+            values = dict(params, ids=ids)
+        result = db.execute(statement, values)
+        return pd.DataFrame(result.fetchall(), columns=result.keys())
 
-    query = (
-        db.query(TLS201_APPLN.docdb_family_id)
-        .outerjoin(TLS202_APPLN_TITLE, english_title)
-        .outerjoin(TLS203_APPLN_ABSTR, english_abstract)
-        .outerjoin(cpc_flags, TLS201_APPLN.appln_id == cpc_flags.c.appln_id)
-        .filter(
-            TLS201_APPLN.ipr_type == "PI",
-            TLS201_APPLN.docdb_family_id > 0,
-            TLS201_APPLN.earliest_filing_year >= START_YEAR,
-            TLS201_APPLN.earliest_filing_year <= CURRENT_YEAR,
-            or_(
-                cpc_flags.c.direct == 1,
-                and_(cpc_flags.c.broad == 1, cpc_flags.c.grid == 1),
-                keyword_condition(TLS202_APPLN_TITLE.appln_title),
-                keyword_condition(TLS203_APPLN_ABSTR.appln_abstract),
-            ),
-        )
-        .distinct()
-    )
-    family_ids = sorted(read_query(query)["docdb_family_id"].astype(int).unique().tolist())
+    def chunks(values):
+        for i in range(0, len(values), DB_CHUNK):
+            yield values[i:i + DB_CHUNK]
+
+    family_ids = sorted(read_query("candidates")["docdb_family_id"].astype(int).unique().tolist())
     print(f"Candidate DOCDB families: {len(family_ids):,}")
     if not family_ids:
         raise ValueError("No candidates in this PATSTAT environment.")
-
-    app_parts = []
-    for ids in chunks(family_ids):
-        q = (
-            db.query(
-                TLS201_APPLN.appln_id, TLS201_APPLN.docdb_family_id,
-                TLS201_APPLN.appln_auth, TLS201_APPLN.appln_filing_year,
-                TLS201_APPLN.earliest_filing_year, TLS201_APPLN.earliest_publn_year,
-                TLS201_APPLN.earliest_publn_date, TLS201_APPLN.granted, TLS202_APPLN_TITLE.appln_title,
-                TLS202_APPLN_TITLE.appln_title_lg, TLS203_APPLN_ABSTR.appln_abstract,
-                TLS203_APPLN_ABSTR.appln_abstract_lg,
-            )
-            .outerjoin(TLS202_APPLN_TITLE, english_title)
-            .outerjoin(TLS203_APPLN_ABSTR, english_abstract)
-            .filter(TLS201_APPLN.docdb_family_id.in_(ids), TLS201_APPLN.ipr_type == "PI")
-        )
-        app_parts.append(read_query(q))
-    df_apps = pd.concat(app_parts, ignore_index=True)
-    del app_parts
+    df_apps = pd.concat([read_query("members_text", ids) for ids in chunks(family_ids)], ignore_index=True)
     assert df_apps["docdb_family_id"].nunique() == len(family_ids)
     print(f"Family member applications: {df_apps['appln_id'].nunique():,}")
-    from sqlalchemy.orm import aliased
-    from epo.tipdata.patstat.database.models import (
-        TLS211_PAT_PUBLN,
-        TLS212_CITATION,
-    )
 
     app_dfs, cpc_dfs, cit_dfs = [], [], []
-
-    # Aliases for citing and cited patent publications
-    p_citing = aliased(TLS211_PAT_PUBLN)
-    p_cited = aliased(TLS211_PAT_PUBLN)
-    a_from = aliased(TLS201_APPLN)
-    a_to = aliased(TLS201_APPLN)
-
-    if not df_apps.empty:
-
-        appln_ids = [
-            int(x) for x in df_apps["appln_id"].unique()
-        ]
-
-        print("[3/5] Estrazione Applicants, CPC completi e Citazioni...")
-
-        for chunk in chunks(appln_ids):
-
-            # 1. Applicants
-            q_app = (
-                db.query(
-                    TLS207_PERS_APPLN.appln_id,
-                    TLS206_PERSON.person_id, TLS206_PERSON.psn_sector, TLS206_PERSON.han_name,
-                    TLS206_PERSON.psn_name,
-                    TLS206_PERSON.person_name,
-                    TLS206_PERSON.person_ctry_code,
-                )
-                .join(
-                    TLS206_PERSON,
-                    TLS207_PERS_APPLN.person_id
-                    == TLS206_PERSON.person_id
-                )
-                .filter(
-                    TLS207_PERS_APPLN.appln_id.in_(chunk),
-                    TLS207_PERS_APPLN.applt_seq_nr > 0
-                )
-            )
-
-            app_dfs.append(
-                read_query(q_app)
-            )
-
-            # 2. CPC codes
-            q_cpc = (
-                db.query(
-                    TLS224_APPLN_CPC.appln_id,
-                    TLS224_APPLN_CPC.cpc_class_symbol,
-                )
-                .filter(
-                    TLS224_APPLN_CPC.appln_id.in_(chunk)
-                )
-            )
-
-            cpc_dfs.append(
-                read_query(q_cpc)
-            )
-
-            # 3. Forward and backward citations
-            q_cit = (
-                db.query(
-                    p_citing.appln_id.label("citing_appln_id"),
-                    p_cited.appln_id.label("cited_appln_id"),
-                    a_from.docdb_family_id.label("citing_fam"),
-                    a_to.docdb_family_id.label("cited_fam"),
-                    p_citing.publn_date.label("citing_publn_date"),
-                    p_cited.publn_date.label("cited_publn_date"),
-                    TLS212_CITATION.citn_origin,
-                )
-                .select_from(TLS212_CITATION)
-                .join(
-                    p_citing,
-                    TLS212_CITATION.pat_publn_id
-                    == p_citing.pat_publn_id
-                )
-                .join(
-                    p_cited,
-                    TLS212_CITATION.cited_pat_publn_id
-                    == p_cited.pat_publn_id
-                )
-                .join(a_from, a_from.appln_id == p_citing.appln_id)
-                .join(a_to, a_to.appln_id == p_cited.appln_id)
-                .filter(
-                    or_(
-                        p_citing.appln_id.in_(chunk),
-                        p_cited.appln_id.in_(chunk),
-                    )
-                )
-                .distinct()
-            )
-
-            cit_dfs.append(
-                read_query(q_cit)
-            )
-
+    for ids in chunks(df_apps.appln_id.drop_duplicates().astype(int).tolist()):
+        app_dfs.append(read_query("applicants", ids))
+        cpc_dfs.append(read_query("classifications", ids))
+        cit_dfs.append(read_query("citations", ids))
 
     # Merge results
     df_applicants = (
@@ -319,14 +185,14 @@ def prepare():
     def union_values(values):
         return " | ".join(sorted({v for text in values.dropna() for v in text.split(" | ") if v}))
 
-    df_apps["priority_year_clean"] = df_apps["earliest_filing_year"].replace(9999, np.nan)
-    df_apps["earliest_publn_year_clean"] = df_apps["earliest_publn_year"].replace(9999, np.nan)
+    df_apps["priority_year_clean"] = df_apps["earliest_filing_year"].replace(QUERY["invalid_year"], np.nan)
+    df_apps["earliest_publn_year_clean"] = df_apps["earliest_publn_year"].replace(QUERY["invalid_year"], np.nan)
     df_apps["full_text"] = (
         df_apps["appln_title"].fillna("") + ". " + df_apps["appln_abstract"].fillna("")
     ).str.strip()
     df_apps["has_title"] = df_apps["appln_title"].fillna("").str.strip().str.len() > 0
     df_apps["has_abstract"] = df_apps["appln_abstract"].fillna("").str.strip().str.len() > 0
-    df_apps["auth_prio"] = df_apps["appln_auth"].isin(["WO", "EP", "US"])
+    df_apps["auth_prio"] = df_apps["appln_auth"].isin(CONFIG["STEP1"]["COUNTRY_PRIORITY_OFFICES"])
     df_apps["text_len"] = df_apps["full_text"].str.len()
 
     meta = df_apps.groupby("docdb_family_id", as_index=False).agg(
@@ -365,7 +231,7 @@ def prepare():
     df_families[["backward_citations", "forward_citations"]] = (
         df_families[["backward_citations", "forward_citations"]].fillna(0).astype(int)
     )
-    df_families["is_truncated_lag"] = df_families["earliest_priority_year"] >= (CURRENT_YEAR - 2)
+    df_families["is_truncated_lag"] = df_families["earliest_priority_year"] >= (CURRENT_YEAR - CONFIG["STEP1"]["TRUNCATION_LAG_YEARS"] + 1)
 
     # Grid-connected microgrids and vehicle-to-grid can be relevant. Let text scoring decide.
     df_families = df_families.sort_values("docdb_family_id").reset_index(drop=True)
@@ -397,7 +263,7 @@ def prepare():
     if df_families.empty:
         raise ValueError("No usable English abstracts after cleaning.")
     from huggingface_hub import snapshot_download
-    model_path = snapshot_download(MODEL_ID, revision=CONFIG.get("MODEL_REVISION", "main"))
+    model_path = snapshot_download(MODEL_ID, revision=CONFIG["MODEL_REVISION"])
     model = SentenceTransformer(model_path)
     print("Model:", MODEL_ID, "| max tokens:", model.max_seq_length)
     anchor_sets = {
@@ -491,7 +357,7 @@ def metrics(y, pred):
             "f1": f1, "balanced_accuracy": (recall+specificity)/2,
             "TP": tp, "FP": fp, "TN": tn, "FN": fn}
 
-def calibrate(pool, review, sim_grid, margin_grid, seed=42):
+def calibrate(pool, review, sim_grid, margin_grid, seed=RANDOM_SEED):
     if len(review) != N_SAMPLE or not review["docdb_family_id"].is_unique:
         raise ValueError("Exactly 300 unique reviewed families are required.")
     if not pool["docdb_family_id"].is_unique:
@@ -511,9 +377,9 @@ def calibrate(pool, review, sim_grid, margin_grid, seed=42):
         raise ValueError("Review texts do not match checkpoint; do not reuse labels for changed records.")
     data = review[["docdb_family_id"]].assign(y=labels.isin(["CORE", "ENABLING"]).astype(int))
     data = data.merge(pool, on="docdb_family_id", validate="one_to_one").sort_values("docdb_family_id")
-    if len(data) != N_SAMPLE or data["y"].value_counts().reindex([0,1], fill_value=0).min() < 3:
+    if len(data) != N_SAMPLE or data["y"].value_counts().reindex([0,1], fill_value=0).min() < CONFIG["analysis"]["step0"]["min_labels_per_class"]:
         raise ValueError("Both classes need at least three examples for a stratified holdout.")
-    train, test = train_test_split(data, test_size=N_SAMPLE // 3, random_state=seed, stratify=data["y"])
+    train, test = train_test_split(data, test_size=N_SAMPLE // CONFIG["analysis"]["step0"]["holdout_divisor"], random_state=seed, stratify=data["y"])
     if train["y"].nunique() != 2 or test["y"].nunique() != 2:
         raise ValueError("Both classes must be represented in both subsets.")
     rows = []
@@ -578,7 +444,7 @@ def finalize():
     print("Rejected:", int((~mask_final).sum()))
     print(f"Final dataset: {len(df_final_out):,} / {len(pool):,} -> {OUTPUT_FILE}")
 
-if __name__ == "__main__":
+def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=["prepare", "finalize"])
     parser.add_argument("--env", choices=["TEST", "PROD"], default=CONFIG["PATSTAT_ENV"],
@@ -590,3 +456,7 @@ if __name__ == "__main__":
         prepare()
     else:
         finalize()
+
+
+if __name__ == "__main__":
+    main()

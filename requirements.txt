@@ -1,0 +1,7 @@
+# Full Python dependencies, including fresh Step 0 extraction on EPO TIP.
+# epo.tipdata and the authorized database session are provided by TIP.
+-r requirements-analysis.txt
+SQLAlchemy>=1.4,<3
+sentence-transformers>=2.2
+huggingface-hub>=0.14
+tqdm>=4.64
