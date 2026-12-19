@@ -1,0 +1,432 @@
+# Default PATSTAT environment. Override with --env TEST or --env PROD.
+PATSTAT_ENV: PROD
+CURRENT_YEAR: 2026
+CSV_SEP: ;
+START_YEAR: 1990
+MODEL_ID: graziasveva93/sbert-adapt-ub
+BATCH_SIZE: 64
+DB_CHUNK: 1000
+N_SAMPLE: 300
+RANDOM_SEED: 42
+SIMILARITY_GRID:
+- 0.4
+- 0.45
+- 0.5
+- 0.55
+- 0.6
+- 0.65
+MARGIN_GRID:
+- 0
+- 0.025
+- 0.05
+- 0.075
+- 0.1
+- 0.15
+CPC_DIRECT:
+- H02J15/
+- H02J3/28
+- H02J3/30
+- H02J3/32
+- H02J1/16
+- H02J13/183
+- F03B13/06
+- F02C6/16
+- F03G3/094
+- H01M8/18
+- Y02E60/14
+- Y02E60/16
+- Y02E70/30
+- F28D20/
+- F01K3/
+- H02K7/025
+- H01M10/39
+CPC_BROAD_STORAGE:
+- H01G11/
+- H01M10/
+- Y02E60/10
+- Y02E60/13
+- H02J7/
+- H02M
+- F03G3/
+- Y02E60/32
+CPC_GRID_CONTEXT:
+- H02J3/
+- H02J1/
+- H02J13/
+- H02J2300/
+- Y02E10/
+- Y02E70/30
+- Y02E40/70
+- Y04S10/
+SECTOR_KEYWORDS:
+- utility-scale
+- utility scale
+- grid-scale
+- grid scale
+- grid-connected energy storage
+- stationary energy storage
+- battery energy storage system
+- energy storage power station
+- energy storage station
+- offshore energy storage
+- subsea energy storage
+- underwater energy storage
+- hydro-pneumatic energy storage
+- pumped hydro
+- pumped storage power
+- pumped-storage power
+- compressed air energy storage
+- compressed-air energy storage
+- liquid air energy storage
+- carbon dioxide energy storage
+- pumped thermal energy storage
+- carnot battery
+- redox flow battery
+- vanadium flow battery
+- molten salt thermal storage
+- molten salt energy storage
+- flywheel energy storage
+- gravity energy storage
+- gravitational energy storage
+- superconducting magnetic energy storage
+- power-to-power
+- grid energy storage
+- electricity storage
+- long duration energy storage
+- long-duration energy storage
+- virtual power plant
+ANCHORS_PHYSICAL_PLANT:
+- A stationary grid-scale battery energy storage power station comprises modular battery racks, containers,
+  and power conversion equipment. The system stores surplus electricity and discharges megawatt-scale
+  power into a transmission or distribution network for load balancing and peak demand.
+- A utility-scale redox flow battery stores electrical energy in external electrolyte tanks and converts
+  it using electrochemical cell stacks, pumps, and ion-exchange membranes. The stationary storage plant
+  charges and discharges to support electricity grid operations over long durations.
+- A stationary long-duration electrochemical energy storage installation employs sodium-sulfur, sodium-metal-halide,
+  iron-air, or other rechargeable battery modules in a grid-connected power plant. The installation repeatedly
+  stores electrical energy and supplies dispatchable electricity to the power network.
+- A pumped hydroelectric storage power plant uses upper and lower water reservoirs, reversible pump turbines,
+  or a submerged offshore pressure reservoir. Electricity pumps water during charging and hydraulic flow
+  drives a turbine to deliver stored electricity to the grid during discharge.
+- A compressed air energy storage power station uses electrically driven compressors, underground caverns
+  or pressure vessels, thermal management, and expansion turbines. Stored compressed air is later expanded
+  to regenerate electric power for a utility electricity network.
+- A liquid air or cryogenic energy storage plant liquefies air during charging, stores cryogenic liquid
+  in insulated tanks, and vaporizes and expands it through a turbine to generate electricity when required
+  by the grid. A closed-cycle compressed carbon dioxide power storage plant may similarly return stored
+  energy as electricity.
+- A grid-scale gravitational energy storage system raises heavy masses, weights, or hydraulic loads to
+  store electrical energy as gravitational potential energy. During discharge the descending mass drives
+  an electrical generator to deliver controllable power to the grid.
+- A stationary flywheel energy storage plant includes high-speed rotors, bearings, and motor-generator
+  units connected to an electric network. The flywheels absorb electrical power, store it as rotational
+  kinetic energy, and rapidly inject it back for grid frequency regulation.
+- An electrical energy storage installation uses superconducting magnetic energy storage coils or stationary
+  supercapacitor banks to absorb and release electric power at high rates. The grid-connected equipment
+  supplies frequency response, power smoothing, or short-duration network support.
+- A pumped thermal energy storage or Carnot battery power plant converts surplus grid electricity into
+  stored high-temperature heat and cold. Heat engines, steam turbines, or reversible thermodynamic cycles
+  subsequently convert the stored thermal energy back into electricity for the power grid.
+- A concentrated solar power station includes molten salt, phase-change material, or solid thermal storage
+  integrated with a steam generator and electric turbine. Stored heat permits delayed dispatch of electricity
+  to the utility grid after solar generation decreases.
+- A power-to-hydrogen-to-power storage facility couples an electrolyzer with bulk hydrogen storage in
+  tanks or caverns and a fuel cell or hydrogen-fired turbine. Electricity is converted to hydrogen when
+  abundant and the hydrogen is later reconverted into electric power for the grid.
+- A hybrid utility power plant connects wind or solar generation to stationary battery, mechanical, or
+  thermal electricity storage. The storage installation absorbs otherwise curtailed generation and dispatches
+  stored electric power to the public grid when demanded.
+- A grid-connected battery energy storage station comprises an integrated enclosure, power conversion
+  system, transformer, switchgear, fire suppression, and thermal control at plant level. The infrastructure
+  enables safe charging, discharging, and delivery of stored electricity to the utility network.
+ANCHORS_GRID_SOFTWARE:
+- An energy management controller optimizes charging and discharging of stationary grid-scale energy storage
+  plants subject to state-of-charge, power, and network constraints. The controller schedules stored electricity
+  to balance demand and generation on the power grid.
+- A day-ahead or real-time scheduling algorithm optimizes the dispatch of battery energy storage on an
+  electricity transmission or distribution network. The controller uses electricity prices and predicted
+  demand to shift stored energy, perform peak shaving, and minimize operating costs.
+- A frequency regulation controller operates grid-connected energy storage to provide automatic generation
+  control, primary frequency response, fast reserves, and synthetic inertia. It adjusts battery or flywheel
+  charging and discharging to stabilize grid frequency and electrical power balance.
+- A model predictive control or state-of-charge estimation method coordinates the operation of a grid-level
+  battery storage station. It forecasts demand and renewable generation while enforcing storage capacity,
+  degradation, charge rate, and network operating limits.
+- A virtual power plant aggregates multiple stationary batteries and distributed energy storage installations
+  through a centralized digital controller. The aggregated storage fleet is dispatched as a flexible electricity
+  resource to deliver balancing power, ancillary services, or wholesale market capacity to the grid.
+- An electricity market optimization platform submits coordinated bids for grid-connected energy storage
+  in energy, capacity, and ancillary service markets. Its algorithm schedules charge and discharge cycles
+  and reserves storage capacity to fulfil committed network services.
+- A coordinated renewable energy and storage controller forecasts wind or solar generation, selects when
+  to charge a stationary battery or long-duration storage plant, and releases stored power to the electricity
+  grid. The control reduces renewable curtailment and smooths variable power injection.
+- A power network planning algorithm determines the siting, power rating, storage duration, or capacity
+  of grid-scale energy storage facilities. It evaluates network congestion, transmission and distribution
+  constraints, peak load reduction, and the economic benefit of storage deployment.
+- A plant-level monitoring and predictive maintenance system estimates available capacity, state of health,
+  and degradation of utility-scale battery storage assets. The digital supervisory controller coordinates
+  a fleet of storage containers to preserve reliability and dispatchable electricity output to the grid.
+- A grid-forming inverter controller, power conversion station, or protection scheme is specifically integrated
+  with a stationary battery energy storage installation. The controller regulates bidirectional charging
+  and discharging, grid voltage, reactive power, and stable operation of the electricity network.
+- A supervisory safety and fault management controller monitors thermal runaway, cooling, isolation, and
+  protection across a utility-scale energy storage power station. The system coordinates battery containers
+  and grid interconnection equipment to sustain safe storage plant operation.
+ANCHORS_OUT_OF_SCOPE:
+- A wind turbine generator optimizes rotor blade pitch, a photovoltaic solar panel controls maximum power
+  point tracking, or a hydroelectric turbine converts flowing water directly into generated electricity.
+- An electric vehicle charging pile, vehicle battery swapping apparatus, or vehicle-to-grid controller
+  manages traction battery charging and electric car transport infrastructure.
+- A residential rooftop photovoltaic installation uses a household battery and a home energy management
+  controller to maximize self-consumption and reduce the electricity bill of a single building.
+- An off-grid islanded microgrid, backup uninterruptible power supply, or telecommunications reserve battery
+  supplies a remote building or isolated facility during outages and emergencies.
+- A water electrolyzer uses catalysts, membranes, gas purification, and an industrial reactor to manufacture
+  hydrogen for chemical feedstock, ammonia production, or industrial fuel processing.
+- A district heating accumulator, building hot-water tank, greenhouse heating unit, or industrial steam
+  reservoir retains thermal energy for space heating, air conditioning, and industrial process heat.
+- A multiport DC-DC converter, switching inverter circuit, semiconductor bridge, rectifier, or harmonic
+  filter improves electronic power supplies and electrical waveform conversion at circuit level.
+- A rechargeable battery cell invention improves electrode materials, lithium-ion electrolyte additives,
+  separator films, active material particles, or electrochemical cell fabrication.
+- An internal battery pack controller senses single-cell voltage, equalizes battery cells, and protects
+  a portable battery module or an electric vehicle traction pack from overheating.
+- A computer-readable storage medium, database, solid-state computer memory, or cloud server stores digital
+  information and executes software instructions for data processing.
+- A hydraulic accumulator, pneumatic actuator, compressed-air reservoir, or mechanical flywheel transfers
+  energy to pistons, brakes, or rotating shafts in construction and industrial machinery.
+- A demand response and electricity trading platform forecasts market prices, curtails loads, aggregates
+  distributed generators, and controls consumption in a virtual power plant.
+- A carbon dioxide capture process separates CO2 from flue gases, compresses it for transportation, and
+  injects it into a geological sequestration reservoir.
+- A seawater desalination or industrial wastewater treatment plant uses filtration membranes, water purification
+  reactors, and hydraulic pumps to produce clean process water.
+
+# ==============================================================================
+# STEP 1: GENERAL DESCRIPTION OF THE SECTOR
+# ==============================================================================
+STEP1:
+  SECTOR_NAME: "Utility-Scale Energy Storage"
+  STEP0_DATASET_FILENAME: "step0_utility_scale_storage_dataset.csv"
+  OUTPUT_SUBDIR: "step1"
+  TRUNCATION_LAG_YEARS: 3
+  GRANT_MATURITY_LAG_YEARS: 5
+  CITATION_MATURITY_LAG_YEARS: 5
+  PLOT_START_YEAR: 2000
+  BENCHMARK_BASE_YEAR: 2010
+  PERIODS:
+    - label: "1990-2009 (Early)"
+      start: 1990
+      end: 2009
+    - label: "2010-2016 (Take-off)"
+      start: 2010
+      end: 2016
+    - label: "2017-2023 (Scale-up)"
+      start: 2017
+      end: 2023
+  TOP_N_CPC: 10
+  TOP_N_CPC_PLOT: 7
+  TOP_N_GROUPS: 15
+  TOP_N_COUNTRIES: 12
+  TOP_N_COUNTRIES_PLOT: 6
+  TOP_N_OFFICES: 10
+  IP5_OFFICES:
+    - "CN"
+    - "US"
+    - "EP"
+    - "JP"
+    - "KR"
+  COUNTRY_PRIORITY_OFFICES:
+    - "EP"
+    - "WO"
+    - "US"
+  ENABLE_PATSTAT_EXTRA: true
+  ENABLE_BERTOPIC: false
+  BERTOPIC_MIN_CLUSTER_SIZE: 20
+  BERTOPIC_SECTOR_STOPWORDS:
+    - "energy"
+    - "storage"
+    - "power"
+    - "grid"
+    - "system"
+    - "electric"
+    - "electrical"
+    - "battery"
+    - "station"
+    - "unit"
+    - "device"
+    - "method"
+    - "utility"
+    - "scale"
+  FIG_DPI: 300
+  CPC_SUBCLASS_DEFINITIONS:
+    H02J: "Circuit arrangements or systems for supplying or distributing electric power; systems for storing electric energy"
+    H01M: "Processes or means (e.g. batteries, fuel cells) for direct conversion of chemical energy into electrical energy"
+    Y02E: "[Tag] Reduction of GHG emissions related to energy generation, transmission or distribution (incl. energy storage)"
+    Y04S: "[Tag] Systems integrating technologies related to power network operation, communication or IT (Smart Grids)"
+    F03B: "Machines or engines for liquids (incl. pumped-storage hydroelectric power plants)"
+    F28D: "Heat-exchange apparatus without direct contact (incl. thermal energy storage apparatus)"
+    F01K: "Steam engine plants; steam accumulators; engine plants not otherwise provided for"
+    F02C: "Gas-turbine plants; air intakes; compressed-air energy storage (CAES) plants"
+    F03G: "Spring, weight, inertia, or like motors (incl. gravitational energy storage)"
+    H02K: "Dynamo-electric machines (incl. kinetic/flywheel energy storage machines)"
+    H01G: "Capacitors; electrolytic devices; supercapacitors and ultracapacitors"
+    H02M: "Apparatus for conversion between AC/AC, AC/DC, or DC/DC (power converters and inverters)"
+    G06Q: "ICT specially adapted for administrative, commercial, financial, forecasting or market dispatch purposes"
+    G05B: "Control or regulating systems in general; functional elements of such systems"
+    H02P: "Control or regulation of electric motors, electric generators or dynamo-electric converters"
+    F17C: "Vessels for containing or storing compressed, liquefied, or solidified gases"
+    C25B: "Electrolytic processes for producing compounds or non-metals (e.g. green hydrogen electrolysis)"
+    F03D: "Wind motors / wind turbines (integrated with grid storage)"
+    H02S: "Generation of electric power by conversion of infrared, visible or UV light (PV + storage)"
+    F24S: "Solar heat collectors; solar heat systems (CSP thermal storage)"
+    G01R: "Measuring electric or magnetic variables (monitoring, SoC/SoH diagnostics)"
+    F25J: "Liquefaction, solidification, or separation of gases by pressure and cold (cryogenic / LAES)"
+    F25B: "Refrigeration machines, plants, or heat pumps (Carnot / pumped thermal storage)"
+    E02B: "Hydraulic engineering (reservoirs, dams, offshore/subsea pumped hydro structures)"
+    H02B: "Boards, substations, or switching arrangements for supplying or distributing electric power"
+    H01F: "Magnets; inductances; transformers (incl. superconducting magnetic energy storage coils)"
+    G06F: "Electric digital data processing"
+    G06N: "Computing arrangements based on specific computational models (AI/ML forecasting and dispatch)"
+    H04L: "Transmission of digital information (grid telemetry, SCADA, VPP communications)"
+    B60L: "Propulsion of electrically-propelled vehicles; supplying electric power to vehicles"
+    Y02T: "[Tag] Climate change mitigation technologies related to transportation"
+    Y02P: "[Tag] Climate change mitigation technologies in the production or processing of goods"
+    Y02B: "[Tag] Climate change mitigation technologies related to buildings"
+    F22B: "Methods of steam generation; steam boilers (thermal-to-power integration)"
+    H02G: "Installation of electric cables or lines"
+    F16F: "Springs; shock-absorbers; means for damping vibration"
+  WIPO_SUBCLASS_MAP:
+    H02J: "Electrical machinery, apparatus, energy"
+    H01M: "Electrical machinery, apparatus, energy"
+    H02K: "Electrical machinery, apparatus, energy"
+    H01G: "Electrical machinery, apparatus, energy"
+    H02M: "Electrical machinery, apparatus, energy"
+    H02P: "Electrical machinery, apparatus, energy"
+    H02S: "Electrical machinery, apparatus, energy"
+    H02B: "Electrical machinery, apparatus, energy"
+    H02G: "Electrical machinery, apparatus, energy"
+    H01F: "Electrical machinery, apparatus, energy"
+    H01H: "Electrical machinery, apparatus, energy"
+    H01R: "Electrical machinery, apparatus, energy"
+    F03B: "Engines, pumps, turbines"
+    F02C: "Engines, pumps, turbines"
+    F01K: "Engines, pumps, turbines"
+    F03G: "Engines, pumps, turbines"
+    F03D: "Engines, pumps, turbines"
+    F04B: "Engines, pumps, turbines"
+    F04C: "Engines, pumps, turbines"
+    F04D: "Engines, pumps, turbines"
+    F28D: "Thermal processes and apparatus"
+    F28F: "Thermal processes and apparatus"
+    F24S: "Thermal processes and apparatus"
+    F24D: "Thermal processes and apparatus"
+    F24H: "Thermal processes and apparatus"
+    F25B: "Thermal processes and apparatus"
+    F25J: "Thermal processes and apparatus"
+    F22B: "Thermal processes and apparatus"
+    G05B: "Control"
+    G05D: "Control"
+    G05F: "Control"
+    G06Q: "IT methods for management"
+    G06F: "Computer technology"
+    G06N: "Computer technology"
+    G01R: "Measurement"
+    G01K: "Measurement"
+    G01L: "Measurement"
+    H04L: "Digital communication"
+    H04W: "Digital communication"
+    H04Q: "Telecommunications"
+    F17C: "Mechanical elements"
+    F16F: "Mechanical elements"
+    F16H: "Mechanical elements"
+    F16K: "Mechanical elements"
+    C25B: "Chemical engineering"
+    B01D: "Chemical engineering"
+    B01J: "Chemical engineering"
+    E02B: "Civil engineering"
+    E02D: "Civil engineering"
+    E04H: "Civil engineering"
+    E21B: "Civil engineering"
+    B60L: "Transport"
+    B60W: "Transport"
+    B63B: "Transport"
+    H01L: "Semiconductors"
+    C09K: "Basic materials chemistry"
+  TECH_SEGMENT_RULES:
+    "Electrochemical / BESS (Li-ion, NaS)":
+      - "H01M10/"
+      - "H02J3/32"
+      - "Y02E60/10"
+      - "H01M10/39"
+      - "H01M50/"
+    "Redox Flow Batteries":
+      - "H01M8/18"
+      - "H01M8/20"
+    "Pumped Hydro Storage (PHES)":
+      - "F03B13/06"
+      - "E02B9/"
+    "CAES & Cryogenic / Liquid Air":
+      - "F02C6/16"
+      - "F25J1/"
+      - "F17C"
+    "Mechanical (Flywheel & Gravity)":
+      - "Y02E60/16"
+      - "H02J3/30"
+      - "H02K7/025"
+      - "F03G3/094"
+      - "F03G3/"
+    "Thermal / Carnot & CSP Storage":
+      - "Y02E60/14"
+      - "F28D20/"
+      - "F01K3/"
+      - "F24S"
+      - "F25B"
+    "Hydrogen Power-to-Power & Supercaps":
+      - "Y02E60/32"
+      - "Y02E60/13"
+      - "H01G11/"
+      - "C25B1/"
+      - "H01M8/0"
+    "Grid Control, Dispatch & Smart Grid":
+      - "H02J3/28"
+      - "H02J15/"
+      - "H02J13/"
+      - "H02J2300/"
+      - "Y02E40/70"
+      - "Y02E70/30"
+      - "Y04S10/"
+      - "G06Q"
+      - "G05B"
+  COUNTRY_NAMES:
+    CN: "China"
+    US: "United States"
+    JP: "Japan"
+    KR: "South Korea"
+    DE: "Germany"
+    FR: "France"
+    GB: "United Kingdom"
+    IT: "Italy"
+    ES: "Spain"
+    CH: "Switzerland"
+    NL: "Netherlands"
+    SE: "Sweden"
+    DK: "Denmark"
+    NO: "Norway"
+    AT: "Austria"
+    BE: "Belgium"
+    FI: "Finland"
+    IE: "Ireland"
+    PL: "Poland"
+    CA: "Canada"
+    AU: "Australia"
+    IN: "India"
+    TW: "Taiwan"
+    IL: "Israel"
+    SG: "Singapore"
+    BR: "Brazil"
+    RU: "Russia"
+    EP: "EPO (Europe)"
+    WO: "WIPO (PCT)"
+    UNKNOWN: "Unknown / Missing"
