@@ -67,7 +67,6 @@ python run_all.py
 | `src/step0.py` through `step6.py` | Standalone Python entry points. |
 | `run_all.py` | Ordered analysis run from cleaned PROD extracts. |
 | `outputs/PROD/` | Input extracts at the top level and step-specific handoffs, tables and figures below. |
-| `appendix/` | Technical appendix and presentation-quality figures. |
 
 Use the same configuration and extraction snapshot across steps. Changing the retrieval scope requires new extracts. Changes to date windows must respect the publication cutoff and the observation horizon required by each outcome. Steps 3–6 consume earlier handoffs, so rerun downstream steps after changing a selection or scoring parameter.
 
@@ -77,5 +76,7 @@ Use the same configuration and extraction snapshot across steps. Changing the re
 - **Present strength.** Step 3 uses 5,129 focused families from 2010–2018 as the sector denominator. ESS Tech leads the nine-firm panel at 87.22 points, based on 12 mature families. Volume, influence, grant success and geographical reach carry weights of 20%, 30%, 20% and 30%.
 - **Future potential.** For the 2021–2022 publication cohort, Sungrow has the highest panel mean predicted probability of exceptional three-year citation impact, 28.93% across 29 families. Panasonic IP Management has no scored recent family and remains unplaced.
 - **Decision for Enel.** General Electric is the Leader, with a present score of 79.07 and a future estimate of 22.71% based on three recent families. Enel has eight distinct families in the broader dataset and zero inside the focused perimeter. Step 6 recommends a pilot partnership with the verified holder of GE's relevant rights, conditional on title, freedom-to-operate and operating checks. Sungrow is the integration alternative. The thin recent GE sample matters when interpreting the quadrant.
+
+The technical appendix accompanies the submission separately. GE Vernova is a prospective engineering contact for the site pilot, subject to rights verification. See its [Supernode project](https://www.gevernova.com/news/press-releases/ge-vernova-supports-quinbrook-deliver-all-three-stages-one-australias-largest).
 
 For the underlying evidence, read the [sector notebook](notebooks/step1.ipynb), [Magic Quadrant](notebooks/step5.ipynb) and [strategic recommendation](notebooks/step6.ipynb).
