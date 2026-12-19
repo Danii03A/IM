@@ -1,50 +1,491 @@
-\documentclass[11pt]{article}
+\documentclass[a4paper,11pt]{article}
+
+% Packages and page layout
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
 \usepackage{amsmath,amssymb,graphicx,booktabs,float,caption,subcaption,enumitem}
-\usepackage[numbers,sort&compress]{natbib}
+\usepackage[authoryear]{natbib}
 \usepackage[hidelinks]{hyperref}
-\usepackage[expansion=false]{microtype}
-\setlength{\textwidth}{450pt}
-\setlength{\oddsidemargin}{10pt}
-\setlength{\emergencystretch}{3em}
-\makeatletter
-\g@addto@macro\UrlBreaks{\do\a\do\b\do\c\do\d\do\e\do\f\do\0\do\1\do\2\do\3\do\4\do\5\do\6\do\7\do\8\do\9}
-\makeatother
+\usepackage{microtype}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setcounter{section}{-1}
 \setcounter{tocdepth}{1}
-\title{Utility-scale electricity storage\\Technical appendix to the Enel recommendation}
-\author{Team 12 $\cdot$ Innovation Management\\Politecnico di Torino}
-\date{}
+\graphicspath{{appendix/figures/}}
+\newcommand{\projectfigure}[2]{%
+  \begin{figure}[H]\centering
+  \includegraphics[width=.94\linewidth,height=.46\textheight,keepaspectratio]{#1}
+  \caption{#2}
+  \end{figure}}
+
 \begin{document}
-\maketitle
-\noindent This appendix documents the evidence behind the presentation, following the Project Work kickoff \citep{course}. The statistical unit is a DOCDB patent family unless the text specifies applications, applicants or fractional credits. Protection and technology statistics describe the retrieved patent population.
-\paragraph{Reproducibility.} Analysis notebooks and Step 0 configuration: \url{https://github.com/Danii03A/IM/tree/94f89de3161408c913be2db4d63283bbe1d3e497}. Each section identifies its production tables. Compile this document from the repository root with \texttt{latexmk -pdf main.tex}. Compilation uses the committed section bodies and figures and needs no TIP connection. To refresh the sections after reproducing the production outputs, run \texttt{python appendix/build.py} with pandas and Pandoc installed. Preserve the baseline CSV exports when refreshing optional TIP diagnostics. Values in formatted tables are rounded for display.
+\begin{titlepage}
+\centering
+{\Large Politecnico di Torino\par}
+{\large Innovation Management\par}
+{\large Academic Year 2026/2027\par}
+\vspace{3cm}
+{\Huge\bfseries Technical Appendix\par}
+\vspace{.8cm}
+{\LARGE Utility-Scale Energy Storage\par}
+\vspace{1.5cm}
+{\Large Team 12\par}
+{\large Client: Enel\par}
+\vspace{1cm}
+\begin{tabular}{ll}
+\toprule
+\textbf{Team member} & \textbf{Student ID} \\
+\midrule
+Luca & \\
+Daniele & \\
+Matteo & \\
+Amir & \\
+Anastasia & \\
+\bottomrule
+\end{tabular}
+\vfill
+\textbf{GitHub repository}\\
+\url{https://github.com/Danii03A/IM}
+\par\medskip
+\textbf{Analysis snapshot}\\
+\href{https://github.com/Danii03A/IM/commit/cf070cb0905bd921d5047dee54d0f03b3ce81df6}{\texttt{cf070cb}}
+\par\medskip
+{\large\today\par}
+\end{titlepage}
+
 \tableofcontents
 \clearpage
-\setcounter{section}{-1}
-\section{Data collection from TIP}
-\input{appendix/step0}
-\clearpage\section{General description of the sector}
-\input{appendix/step1}
-\clearpage\section{Competitive landscape}
-\input{appendix/step2}
-\clearpage\section{Present value of selected portfolios}
-\input{appendix/step3}
-\clearpage\section{Future potential of recent inventions}
-\input{appendix/step4}
-\clearpage\section{The Magic Quadrant}
-\input{appendix/step5}
-\clearpage\section{Strategic analysis and recommendation}
-\input{appendix/step6}
-\section*{AI usage}
-OpenAI Codex assisted with notebook development, execution checks, drafting and assembling this appendix from the saved project outputs. Team members should add any other tools used and confirm their own review before submission.
-\section*{Individual contributions}
-\begin{tabular}{lll}\toprule
-Team member & Student ID & Contribution (team to confirm)\\\midrule
-Luca & Pending & Pending\\
-Daniele & Pending & Pending\\
-Matteo & Pending & Pending\\
-Amir & Pending & Pending\\
-Anastasia & Pending & Pending\\\bottomrule
+
+% Step 0
+\section{Data Collection from TIP}
+\label{sec:step0}
+
+\subsection{Scope and Operational Definition}
+The study covers inventions that store electricity at utility scale and
+technologies that make these systems usable on the grid. The manual
+review distinguishes \textbf{CORE} technologies, such as stationary batteries,
+pumped hydro and compressed air, from \textbf{ENABLING} technologies,
+such as dispatch, conversion and monitoring. Both are relevant. Traction
+batteries, household storage and generic electronics without an explicit
+utility application are examples of \textbf{OUT\_OF\_SCOPE} inventions.
+
+\subsection{Retrieval and Family Construction}
+The production query uses EPO PATSTAT through TIP and covers 1990--2026.
+An application enters retrieval through a direct storage CPC prefix, a
+broad storage prefix combined with grid context on the same application,
+or a keyword in its English title or abstract. The operational query,
+including the full keyword and anchor lists, is in \path{config/sector.yaml}.
+
+\begin{quote}\small\raggedright
+\textbf{Direct CPC prefixes.}
+H02J15/, H02J3/28, H02J3/30, H02J3/32, H02J1/16, H02J13/183,
+F03B13/06, F02C6/16, F03G3/094, H01M8/18, Y02E60/14, Y02E60/16,
+Y02E70/30, F28D20/, F01K3/, H02K7/025, H01M10/39.
+\end{quote}
+
+TLS201 supplies applications, dates, offices and grant flags. TLS202 and
+TLS203 supply titles and abstracts. TLS224 supplies CPC symbols. TLS206
+and TLS207 supply persons and links with a positive applicant sequence
+number. TLS211 and TLS212 connect citing and cited publications.
+
+Expand candidate DOCDB identifiers to their patent-of-invention members
+and count each family once. Use the earliest valid filing year as a
+priority proxy. Keep unions of applicants, country codes, offices and
+CPC symbols. Among members with an English abstract, prefer a title,
+then an application from WO, EP or US, then the longest text and smallest
+application ID. The English-text requirement can disproportionately
+remove domestic filings. Count distinct citing or cited families after
+excluding links within the same family.
+
+\subsection{Semantic Screening and Validation}
+For normalized text embedding $v_f$ and anchor set $A_j$, the similarity
+is $s_{fj}=\max_{a\in A_j}v_f^\top v_a$. Keep the family if either the
+physical-plant or grid-software score reaches 0.65 and exceeds the
+out-of-scope score by at least 0.05. Both positive anchors can qualify.
+
+The manual sample contains 300 families. A stratified split assigns 200
+to calibration and 100 to holdout. The grid selects the highest
+calibration $F_1$, with balanced accuracy, precision and lower thresholds
+used to break ties in that order. On holdout there were 22 true positives,
+21 false positives, 47 true negatives and 10 false negatives. Precision
+was 51.2\%, recall 68.8\% and $F_1$ 0.587. These estimates apply within
+the retrieved English-text population. Coverage of inventions missed
+by the original query is unknown.
+
+Of 161,725 retrieved families, 13 fell outside the family window and
+4,724 lacked usable English abstracts, leaving 156,988 for semantic
+screening. The final dataset contains 63,352 families. Treat priority
+years from 2024 as incomplete because publication typically follows
+filing by roughly 18 months.
+
+\paragraph{Reproduction.} Run \path{src/step0.py} on TIP with
+\texttt{prepare --env PROD}, complete \path{manual_labels_300.csv}, then
+run \texttt{finalize --env PROD} against the same checkpoint.
+\path{notebooks/step0.ipynb} contains the same source. The production
+audit is in \path{retrieval_flow.csv}, \path{selected_thresholds.json}
+and \path{holdout_metrics.csv} under \path{outputs/PROD}.
+
+\clearpage
+% Step 1
+\section{General Description of the Sector}
+\label{sec:step1}
+
+\subsection{Size and Growth}
+The 63,352 families represent 98,402 applications. The 42,144 families
+through 2023 support historical comparisons. Step~1 assigns each accepted
+family to its closer anchor: physical plant gives CORE and grid software
+gives ENABLING. This is a label for relative emphasis. At the median,
+the two similarity scores differ by 0.149.
+
+Compare 2016--2019 with 2020--2023. Across those windows, total family
+volume rose by 122\% and WO-route families rose by 27\%. The annual
+growth measure is
+\[
+  \operatorname{CAGR}_{a,b}=(N_b/N_a)^{1/(b-a)}-1.
+\]
+CAGR rose from 15.5\% to 31.5\%. ENABLING accounts for 73.3\% of the
+11,846 families added between windows. The shaded recent years are partial.
+\projectfigure{step1_volume.png}{Family counts and the WO route by priority-year proxy.}
+
+\subsection{Technology and Geography}
+CPC incidence is the share of families carrying a subclass. For
+composition, allocate $1/|K_f|$ to each of the $|K_f|$ subclasses on
+family $f$. A family with several codes receives one unit in total.
+H02J and Y02E account for just over half of complete-cohort fractional
+credit. Storage media and system-function tags can overlap.
+\projectfigure{step1_mix.png}{Fractional CPC composition in complete cohorts.}
+
+Step~1 assigns unknown applicant country tokens to CN before deduplicating
+within each family and splitting credit across its distinct countries.
+The assumption affects 53,142 families, including 6,731 with mixed known
+and unknown codes. Compare with observed-only attribution and the filing
+office distribution. A filing office identifies a protection route.
+Applicant location, inventor location and markets served are separate.
+
+Patent records reveal disclosed inventions and filing choices. They give
+limited visibility into operating data, manufacturing know-how and
+integration routines. Surveys show that firms combine patenting and
+secrecy in different ways \citep{cohen2000,arundel2001}. International
+family statistics from \citet{iea2020} use a different perimeter, and
+filing incentives complicate raw comparisons involving China
+\citep{dang2015}.
+
+\clearpage
+% Step 2
+\section{Competitive Landscape}
+\label{sec:step2}
+
+\subsection{Applicant Identification}
+Step~2 compares five-year periods, 2014--2018 and 2019--2023, to give
+more depth for firm comparisons. It reuses the DOCDB and semantic screen,
+then joins application-level applicant data. Normalize Unicode, accents,
+punctuation and legal endings. Apply reviewed aliases and PSN links,
+followed by documented corporate grouping. Automatic brand consolidation
+requires a distinctive shared token, at least five joint families and
+overlap of at least 80\% of the smaller portfolio. Institutional and
+shared-brand cases are excluded. The merge audit retains both identities.
+
+Group ownership is a fixed 2023 view. Sensitivity checks restore the
+pre-2021 State Grid grouping of transferred equipment units, separate
+CEPRI and NARI, and remove six named Chinese state groups. PPES,
+Toyota Industries, ABB, Siemens Energy and Hitachi Energy retain
+separate identities. PATSTAT institutional codes inform type. Directory
+countries take precedence over unambiguous modal observed evidence
+from applicant records, favoring EP/WO/US observations when available.
+The baseline fills remaining missing countries with CN and records
+the source so this assumption can be inspected.
+
+\subsection{Concentration and Entry}
+With applicant credits $x_i$ and shares $s_i=x_i/\sum_jx_j$, use
+\[
+ HHI=\sum_i s_i^2,\qquad CR_k=100\sum_{j=1}^k s_{(j)},\qquad
+ N_{\rm eff}=1/HHI,\qquad CV=\operatorname{sd}(x)/\bar x,
+\]
+where shares are sorted in descending order for $CR_k$. Full counting
+credits every linked applicant. Fractional counting divides a family
+across the applicants retained in the comparison. Gini is one minus
+twice the area under the Lorenz curve. Lotka estimates the slope of
+log frequency against log portfolio size for occupied integer sizes.
+Annual Kendall and linear slope tests use 2005--2023. Rolling curves
+describe trends over overlapping windows.
+\begin{table}[H]\centering\small
+\caption{Recent concentration under selected counting rules.}
+\begin{tabular}{lrrrr}
+\toprule
+Scope & Count & HHI & CR4 (\%) & CR8 (\%) \\
+\midrule
+Basic & Full & 0.0025 & 6.75 & 9.19 \\
+Basic & Fractional & 0.0015 & 4.81 & 7.16 \\
+All & Full & 0.0198 & 19.00 & 21.83 \\
+All & Fractional & 0.0207 & 19.73 & 22.43 \\
+Firms & Full & 0.0377 & 25.28 & 27.67 \\
+Firms & Fractional & 0.0470 & 28.17 & 30.81 \\
+Without six SOEs & Full & 0.0013 & 4.61 & 6.89 \\
+Without six SOEs & Fractional & 0.0016 & 5.12 & 7.76 \\
+\bottomrule
 \end{tabular}
-\nocite{epo,catalogue}
-\input{appendix/references}
+\end{table}
+\projectfigure{step2_annual_trends.png}{Annual concentration and rolling summaries.}
+
+The first patent across PATSTAT fields distinguishes first-time patentees
+from firms diversifying into storage. Missing prior history remains
+unknown. Entry into the observed sector is reported separately. Family
+shares count each family once per category and may overlap across
+categories. The inactivity measure fixes three years of follow-up,
+with equal two-year follow-up for the entrant retention check.
+
+For Enel, the PEST screen turns portfolio evidence into diligence
+questions: stationary battery safety documentation, exposure to critical
+materials, siting and community requirements, and validation of storage
+performance. The decision remains sensitive to how appliance and generic
+power-conversion inventions are treated. Step~3 addresses that issue
+with an explicit stationary-application screen.
+
+\clearpage
+% Step 3
+\section{Present Value of Selected Portfolios}
+\label{sec:step3}
+
+\subsection{Stationary Focus and Mature Window}
+The focus screen requires evidence of stationary use or an architecture
+that directly supports it. Generic cell, household and mobility patents
+can fail the screen. Among holdout examples accepted by Step~0, focus
+retains 16 of 22 relevant inventions and 5 of 21 others. Precision moves
+from 22/43 to 16/21, while recall against all 32 relevant holdout cases
+falls from 22/32 to 16/32. The original Step~0 perimeter remains a
+sensitivity check.
+
+Use 2010--2018 priority cohorts and an observation boundary of
+31 December 2025. The window has more than 99\% coverage of the
+five-year citation horizon. The selection requires at least seven mature
+and five recent families. The nine firms include scale and rising
+portfolios. Large state groups serve as benchmarks. A small mature
+portfolio can change rank when a few families are removed.
+
+\subsection{The Four Indicators}
+\begin{description}[style=nextline]
+\item[Volume] Share of the 5,129 mature focused sector families linked
+to the firm. Co-applicants may receive credit for the same invention.
+\item[Influence] Mean ratio of observed five-year distinct-family
+citations to an expectation based on CPC subclass and priority year,
+with the year mean as fallback. The citing family's first publication
+is preferred where available. Offline results use the citing document
+date when needed. Compare results without identifiable corporate
+self-citations. Applicant and examiner links can overlap.
+\item[Success] Observed grants divided by retained applications filed
+by 2020. Pending cases remain in the denominator, so this measures
+observed grant yield. The adjusted version divides grants by the sum of
+office-and-filing-year expected grants.
+\item[Globalization] Mean number of distinct national or regional
+jurisdictions. WO indicates a route. Collapse European national records
+when EP is present because validation status is unavailable. Test
+uncollapsed breadth and multi-region presence separately.
+\end{description}
+
+With average rank $r_{ij}$ for firm $i$ on dimension $j$ among $n$ firms,
+the present score is
+\[
+ P_i=100\sum_j w_j\frac{n+1}{n+r_{ij}},
+ \qquad w=(0.20,0.30,0.20,0.30).
+\]
+Influence and reach receive the greatest weight because deployment at
+utility scale depends on reusable engineering across jurisdictions.
+Rank fusion limits outlier influence. The alternative ratio to peer mean
+preserves the magnitude of differences. Tests vary weights, horizons,
+maturity window, peer panel and perimeter. Dirichlet weight variation
+and family-level Poisson resampling give separate rank intervals.
+
+\projectfigure{step3_present.png}{Weighted contributions to the present score.}
+\projectfigure{step3_uncertainty.png}{Present rank uncertainty from weights and family resampling.}
+
+\clearpage
+% Step 4
+\section{Future Potential of Recent Inventions}
+\label{sec:step4}
+
+\subsection{What the Forecast Can Know}
+The decision date is the first publication anniversary. Classifications,
+title and early destinations come from documents public by first
+publication. Eligible backward patent references may arrive in the
+following 12 months. Their origin and date are observed unevenly across
+offices. A zero can indicate missing search evidence. Inventor roles,
+non-patent literature and full X/Y coverage are unavailable.
+
+Use the broader Step~0 publication history for CPC combinations and
+prior-year momentum. Fit the title vocabulary and inverse document
+frequencies on the preceding five years only. Features include early
+destination breadth, PCT use, applicant and research participation,
+new CPC pairs, hot or young CPC groups and prior-art characteristics.
+The score excludes mature grants and the present score. Retrospective
+CPC revisions, English text and fixed corporate identities limit a
+literal historical reconstruction.
+
+\subsection{Outcome, Validation and Firm Scores}
+The outcome is a strict exceedance of the 80th percentile of
+three-year distinct-family citations in the priority-year and first-office
+cell. Sparse cells and tied first offices use the year percentile.
+The three-year outcome is measured from first publication, so two years
+remain after the decision date.
+
+Train on 2000--2013 publications, test on 2017--2018, use 2021--2022 as
+the primary recent holdout, and investigate 2023--2024 separately.
+Regularized logistic regression is the primary model. Compare with
+kernel logistic regression, random forest, boosting, single-feature
+models and chance. Average precision measures ranking. Brier loss is
+the mean squared error of the predicted probabilities.
+\begin{table}[H]\centering\small
+\caption{Validation on 2021--2022 publications.}
+\begin{tabular}{lrrr}
+\toprule
+Method & Base rate & Average precision & Brier loss \\
+\midrule
+Linear & 0.169 & 0.305 & 0.155 \\
+Kernel logistic & 0.169 & 0.253 & 0.143 \\
+Forest & 0.169 & 0.260 & 0.141 \\
+Boosting & 0.169 & 0.233 & 0.161 \\
+breadth & 0.169 & 0.249 & 0.139 \\
+Chance & 0.169 & 0.169 & 0.141 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The final linear model improves average precision relative to chance,
+while its Brier loss is higher than the constant baseline. Use the
+mean family probability to form each firm's score and resample observed
+families within firms for uncertainty. The resulting intervals hold
+the model fixed. Forecast and realized hit rates have Spearman
+correlations of 0.10 on the eight scored firms and 0.24 on the larger
+28-firm comparison. These results support cautious use of the axis.
+
+The Enel recipe weights early destinations, hot groups, new pairs and
+text distance at 30\%, 25\%, 25\% and 20\%. It divides each ingredient
+by its peer mean and tests alternative weights and omitted ingredients.
+The 2014, 2017 and 2020 freezes purge overlap and judge predictions
+against subsequent quality, activity and five-year impact.
+\projectfigure{step4_future_potential.png}{Predicted exceptional citation impact in the primary cohort.}
+
+\clearpage
+% Step 5
+\section{The Magic Quadrant}
+\label{sec:step5}
+
+Present strength is plotted vertically and mean future potential
+horizontally. Values strictly above the corresponding panel median are
+high. The present median uses nine firms and the future median uses
+eight. Bubble area indicates the count of eligible recent families.
+Panasonic IP Management has an observed present score and no primary
+future score, so it remains unplaced.
+
+\begin{table}[H]\centering\small
+\caption{Baseline firm positions. A dash indicates missing evidence.}
+\begin{tabular}{lrrrr}
+\toprule
+Applicant & Present & Future (\%) & Recent families & Quadrant \\
+\midrule
+Ess Tech & 87.22 & 15.39 & 5 & Challenger \\
+Kobe Steel & 80.54 & 16.51 & 2 & Challenger \\
+General Electric & 79.07 & 22.71 & 3 & Leader \\
+Sumitomo Electric Industries & 77.62 & 11.57 & 11 & Challenger \\
+Panasonic Ip Management & 74.17 & -- & 0 & Unplaced \\
+Hitachi & 68.24 & 18.20 & 7 & Visionary \\
+Toshiba & 67.33 & 16.92 & 17 & Niche player \\
+Siemens & 66.53 & 23.25 & 2 & Visionary \\
+Sungrow Power Supply & 65.42 & 28.93 & 29 & Visionary \\
+\bottomrule
+\end{tabular}
+\end{table}
+\projectfigure{step5_magic_quadrant.png}{Portfolio position relative to the selected peers.}
+
+Each alternative future specification recomputes its own median and
+keeps the present axis fixed. The bootstrap measure records the fraction
+of a firm's resampled future scores above the fixed baseline median.
+It reflects horizontal sample variation only. GE is the only Leader
+and remains there in all eight alternatives. Its interval crosses the
+future median, making verification of the recent signal important.
+
+\clearpage
+% Step 6
+\section{Strategic Analysis and Recommendation}
+\label{sec:step6}
+
+\subsection{Technology Fit With Enel}
+Compare the Leader (GE), the highest-future Visionary (Sungrow) and the
+highest-present Challenger (ESS Tech). To identify specialization,
+divide the incidence of a segment within a firm's mature portfolio by
+its incidence in the mature focused sector \citep{patel1997}.
+An index above one indicates above-sector specialization.
+
+\projectfigure{step6_specialization.png}{Revealed technological advantage by segment.}
+
+Enel has eight distinct families in the broader perimeter and zero
+in the focused perimeter. Broad Enel patents on demand setpoints and
+distributed-resource aggregation give a plausible interface with grid
+control. Related knowledge can support absorption \citep{cohen1990}.
+The relevant assets also include manufacturing, interconnection, project
+execution and service \citep{teece1986}. CPC overlap alone establishes
+neither operating competence nor ownership of live rights.
+
+\subsection{Recommended Action and Decision Gates}
+\textbf{Approach the verified GE rights holder for one co-development
+pilot.} GE's present score is 79.07 and its future score is 22.71\%.
+Eight of its 32 mature families concern conversion and six concern
+dispatch. GE was active in all nine mature years, with US filings in 29
+families and EP filings in 21. Its normalized citation influence is
+1.20 after removing identifiable corporate self-links. Sungrow is the
+integration alternative, with a higher future score and a narrower
+mature jurisdiction footprint. All 12 ESS Tech mature families carry
+the flow-battery tag, making it a specialist for a long-duration trial.
+
+\begin{enumerate}
+\item \textbf{Rights and dependency.} Verify the post-separation assignee,
+live national claims, freedom to operate and contractual rights to
+operate and maintain the interface.
+\item \textbf{Technical and commercial execution.} GE's recent score
+uses three families, with a 90\% family-bootstrap interval of
+13.62--31.81\%. Check field references and compare economics with a
+Sungrow bid. Agree staff commitments, IP ownership and payments tied
+to measured grid response, availability and cost at the pilot site.
+\end{enumerate}
+
+\paragraph{Answers for Enel.} The observed sector expanded rapidly.
+Dispatch and control gained 5.47 percentage points of sector share,
+while flow batteries increased in volume and lost 1.75 points of share.
+Pursue the GE pilot and keep Sungrow as a procurement alternative.
+Patent evidence supports the scope of diligence. Field performance,
+current ownership and commercial terms determine whether to proceed.
+
+\section*{Reproduction and Contributions}
+Compile from the repository root with \texttt{latexmk -pdf main.tex}.
+Figures come from the executed notebooks and production exports.
+Tables summarize the corresponding CSVs under \path{outputs/PROD}.
+The analysis snapshot on the title page contains the notebooks and saved
+evidence. Codex assisted with analysis implementation, verification and
+appendix drafting. Team members should confirm the disclosure and supply
+their student IDs and individual contributions before submission.
+
+\begin{thebibliography}{9}
+\bibitem[Arundel(2001)]{arundel2001}
+Arundel, A. (2001). The relative effectiveness of patents and secrecy for
+appropriation. \emph{Research Policy}, 30, 611--624.
+\bibitem[Cohen and Levinthal(1990)]{cohen1990}
+Cohen, W. M. and Levinthal, D. A. (1990). Absorptive capacity.
+\emph{Administrative Science Quarterly}, 35, 128--152.
+\bibitem[Cohen et al.(2000)]{cohen2000}
+Cohen, W. M., Nelson, R. R. and Walsh, J. P. (2000).
+\emph{Protecting Their Intellectual Assets}. NBER Working Paper 7552.
+\bibitem[Dang and Motohashi(2015)]{dang2015}
+Dang, J. and Motohashi, K. (2015). Patent statistics: A good indicator for
+innovation in China? \emph{China Economic Review}, 35, 137--155.
+\bibitem[IEA and EPO(2020)]{iea2020}
+IEA and EPO (2020). \emph{Innovation in Batteries and Electricity Storage}.
+\bibitem[Patel and Pavitt(1997)]{patel1997}
+Patel, P. and Pavitt, K. (1997). The technological competencies of the
+world's largest firms. \emph{Research Policy}, 26, 141--156.
+\bibitem[Teece(1986)]{teece1986}
+Teece, D. J. (1986). Profiting from technological innovation.
+\emph{Research Policy}, 15, 285--305.
+\end{thebibliography}
 \end{document}
