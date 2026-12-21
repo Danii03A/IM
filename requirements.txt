@@ -1,7 +1,17 @@
-# Full Python dependencies, including fresh Step 0 extraction on EPO TIP.
-# epo.tipdata and the authorized database session are provided by TIP.
--r requirements-analysis.txt
+# Cleaned-extract workflow, tested on CPython 3.12.
+numpy==2.3.5
+pandas==2.2.3
+scipy==1.17.0
+scikit-learn==1.8.0
+matplotlib==3.10.8
+PyYAML==6.0.3
+
+# Extraction on EPO TIP. The platform supplies epo.tipdata and database access.
 SQLAlchemy>=1.4,<3
 sentence-transformers>=2.2
 huggingface-hub>=0.14
 tqdm>=4.64
+
+# Interactive notebooks
+ipykernel>=6
+jupyterlab>=4

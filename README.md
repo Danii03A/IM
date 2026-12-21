@@ -9,7 +9,7 @@ Use **CPython 3.12**. From the repository root, create a virtual environment and
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements-analysis.txt
+python -m pip install -r requirements.txt
 python run_all.py
 ```
 
@@ -35,28 +35,34 @@ Run these commands in sequence when rebuilding from cleaned data. Paths in the o
 
 | Command | Analysis | Key outputs |
 | --- | --- | --- |
-| `python src/step1.py` | Sector volumes, classifications, growth, geography and protection | `step1/tables/window_growth.csv`, `subclass_credit.csv` and four figures under `step1/figures/` |
-| `python src/step2.py` | Applicant harmonization, concentration, entry, retention and company shortlist | `step2/tables/family_entity_links.csv`, `entry_by_category.csv`, `step3_company_shortlist.csv`, plus `step2/step2_manifest.json` |
-| `python src/step3.py` | Focused mature cohorts, four present-strength dimensions, ranking sensitivity and uncertainty | `step3/tables/step4_handoff.csv`, `panel_families.csv`, `rank_checks.csv` |
-| `python src/step4.py` | Time-separated publication signals, impact prediction, recipe and validation | `step4/step5_handoff.csv`, `family_bootstrap.csv`, `validation.csv` |
-| `python src/step5.py` | Median-split quadrant, placement uncertainty and alternative future scores | `step5/quadrant_positions.csv`, `quadrant_sensitivity.csv`, `magic_quadrant.png` |
-| `python src/step6.py` | Shortlist, specialization, deployment reach and Enel overlap | `step6/tables/core_competences.csv`, `technology_specialization.csv`, `step6/figures/` |
+| `python src/sector.py` | Sector volumes, classifications, growth, geography and protection | `step1/tables/window_growth.csv`, `subclass_credit.csv` and four figures under `step1/figures/` |
+| `python src/landscape.py` | Applicant harmonization, concentration, entry, retention and company shortlist | `step2/tables/family_entity_links.csv`, `entry_by_category.csv`, `step3_company_shortlist.csv`, plus `step2/step2_manifest.json` |
+| `python src/present_score.py` | Focused mature cohorts, four present-strength dimensions, ranking sensitivity and uncertainty | `step3/tables/step4_handoff.csv`, `panel_families.csv`, `rank_checks.csv` |
+| `python src/future_score.py` | Time-separated publication signals, impact prediction, recipe and validation | `step4/step5_handoff.csv`, `family_bootstrap.csv`, `validation.csv` |
+| `python src/quadrant.py` | Median-split quadrant, placement uncertainty and alternative future scores | `step5/quadrant_positions.csv`, `quadrant_sensitivity.csv`, `magic_quadrant.png` |
+| `python src/analysis.py` | Shortlist, specialization, deployment reach and Enel overlap | `step6/tables/core_competences.csv`, `technology_specialization.csv`, `step6/figures/` |
 
 Step 1's notebook displays its tables and plots inline. Its script also exports seven tables and the four plots for use outside Jupyter. Steps 2–6 use the notebook export layouts. Company handoffs use the harmonized `entity` key, and family-level joins use `docdb_family_id`.
 
 ### Rebuild the cleaned extract on TIP
 
-A fresh extraction requires an authorized **EPO TIP / PATSTAT PROD** environment, its platform-provided `epo.tipdata` client, and access to the configured embedding model. Install the extra Python dependencies in a TIP-compatible environment. Retain the platform's compatible SQLAlchemy version. For a fresh run, archive the previous extraction directory first. Preparation refuses to overwrite an existing review.
+A fresh extraction requires an authorized **EPO TIP / PATSTAT PROD** environment, its platform-provided `epo.tipdata` client, and access to the configured embedding model. The single requirements file includes the extraction and embedding packages. Retain the platform's compatible SQLAlchemy version. For a fresh run, archive the previous extraction directory first. Preparation refuses to overwrite an existing review.
 
 ```bash
 python -m pip install -r requirements.txt
-python src/step0.py prepare --env PROD
+python src/extraction.py prepare --env PROD
 # Complete manual_label in outputs/PROD/manual_labels_300.csv.
-python src/step0.py finalize --env PROD
+python src/extraction.py finalize --env PROD
 python run_all.py
 ```
 
-`prepare` saves the scored pool, member extracts, citation edges, review sample and extraction manifest. `finalize` can run offline from `pre_similarity_scored.csv.gz`, `manual_labels_300.csv` and `run_config.json`. It validates the checkpoint and review IDs, calibrates the similarity and margin grid, evaluates the held-out labels, and writes the family dataset and validation tables. Keep all auxiliary extracts when transferring the dataset. The all-field applicant history is a separate cache. With TIP access, `ENABLE_PATSTAT_EXTRA=1 python src/step2.py` can obtain it if absent. Step 3 attempts live first-publication, family-member and blocking-citation lookups on TIP. Offline it logs their omission and uses the citing-document date. Live database updates can change these diagnostics.
+`prepare` saves the scored pool, member extracts, citation edges, review sample and extraction manifest. `finalize` can run offline from `pre_similarity_scored.csv.gz`, `manual_labels_300.csv` and `run_config.json`. It validates the checkpoint and review IDs, calibrates the similarity and margin grid, evaluates the held-out labels, and writes the family dataset and validation tables. Keep all auxiliary extracts when transferring the dataset. The all-field applicant history is a separate cache. With TIP access, `ENABLE_PATSTAT_EXTRA=1 python src/landscape.py` can obtain it if absent. Step 3 attempts live first-publication, family-member and blocking-citation lookups on TIP. Offline it logs their omission and uses the citing-document date. Live database updates can change these diagnostics.
+
+### Interactive extraction
+
+Open [Step 0](notebooks/step0.ipynb) in Jupyter from the repository root or the notebooks directory. Its query, model revision, anchors and calibration settings are embedded in the notebook. The command-line scripts read their settings from `config/sector.yaml`.
+
+With the original checkpoint, manifest and completed review in place, Run All reproduces the calibration, holdout and final dataset offline. In a fresh TIP workspace, run through the manual-review section, label the sample, then continue with the validation cells. Use a separate output directory for a fresh extraction. The supplied [Step 3](notebooks/step3.ipynb) records a TIP run, so its live citation diagnostics may differ from an offline run.
 
 ## Repository and configuration
 
@@ -64,7 +70,7 @@ python run_all.py
 | --- | --- |
 | `config/sector.yaml` | Step 0 retrieval and embedding settings, CPC and keyword lists, manual sample and threshold grid. The `analysis` section holds SQL, date windows, tagging rules, applicant rules, eligibility thresholds, scoring weights, model settings and uncertainty parameters. Existing notebook configuration remains available. |
 | `notebooks/step0.ipynb` through `step6.ipynb` | Executed analysis, methodological discussion and interpretation. |
-| `src/step0.py` through `step6.py` | Standalone Python entry points. |
+| `src/` | Standalone Python entry points. |
 | `run_all.py` | Ordered analysis run from cleaned PROD extracts. |
 | `outputs/PROD/` | Input extracts at the top level and step-specific handoffs, tables and figures below. |
 
